@@ -105,9 +105,9 @@ const Reviews = () => {
 
             {/* Review Button - Aligned to the right and vertically centered */}
             {showReviewButton && <div className="flex justify-end items-center mt-5">
-                {isExpired ? <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap">
+                {isExpired ? <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-4 h-7 whitespace-nowrap min-w-[140px]">
                     Write a Review
-                  </Button> : <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap flex items-center gap-1">
+                  </Button> : <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap flex items-center gap-1 min-w-[140px]">
                     <Coins className="w-3 h-3" />
                     Review to get {product.pointsReward}
                   </Button>}
