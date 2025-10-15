@@ -175,10 +175,10 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
             { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
             { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502" }
           ].map((product, i) => (
-            <Card key={i} className="min-w-[140px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
+            <Card key={i} className="min-w-[120px] w-[120px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
               <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-md" />
-              <p className="mt-2 text-xs font-medium line-clamp-2">{product.name}</p>
-              <Button size="sm" className="mt-2 rounded-lg text-[10px] h-7">Review to get 200 points</Button>
+              <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight">{product.name}</p>
+              <Button size="sm" className="mt-1.5 rounded-lg text-[9px] h-6 px-2 w-full">Review</Button>
             </Card>
           ))}
           </div>
@@ -199,11 +199,11 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
             { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
             { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" }
           ].map((product, i) => (
-            <Card key={i} className="min-w-[140px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
+            <Card key={i} className="min-w-[120px] w-[120px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
               <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-md" />
-              <p className="mt-2 text-xs font-medium line-clamp-2">{product.name}</p>
-              <p className="text-xs font-semibold mt-1">{product.price}</p>
-              <Button size="sm" variant="outline" className="mt-2 rounded-lg text-[10px] h-7">Add to cart</Button>
+              <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight">{product.name}</p>
+              <p className="text-[11px] font-semibold mt-1">{product.price}</p>
+              <Button size="sm" variant="outline" className="mt-1.5 rounded-lg text-[9px] h-6 px-2 w-full">Add to cart</Button>
             </Card>
           ))}
           </div>
@@ -225,11 +225,11 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
             { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
             { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" }
           ].map((product, i) => (
-            <Card key={i} className="min-w-[140px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
+            <Card key={i} className="min-w-[120px] w-[120px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
               <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-md" />
-              <p className="mt-2 text-xs font-medium line-clamp-2">{product.name}</p>
-              <p className="text-xs font-semibold mt-1">{product.price}</p>
-              <Button size="sm" variant="outline" className="mt-2 rounded-lg text-[10px] h-7">Add to cart</Button>
+              <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight">{product.name}</p>
+              <p className="text-[11px] font-semibold mt-1">{product.price}</p>
+              <Button size="sm" variant="outline" className="mt-1.5 rounded-lg text-[9px] h-6 px-2 w-full">Add to cart</Button>
             </Card>
           ))}
           </div>
