@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import productImage from "@/assets/product-bottles.jpg";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 type OrderItem = {
   id: string;
@@ -30,6 +30,7 @@ type Order = {
   returnType?: "full_offline" | "partial_online" | "cancelled_online";
   pointsDeducted?: number; // for full offline return
   refundAmount?: number; // for partial online return
+  pointsUsedAtPayment?: number; // points user used when paying
 };
 
 const formatCurrency = (amount: number) =>
@@ -46,6 +47,18 @@ const calcReturnedItemPoints = (item: OrderItem) => {
   return Math.floor(refundedAmount * 0.01);
 };
 
+const computeRefundTotal = (order: Order) => {
+  if (order.returnType === "partial_online") {
+    if (typeof order.refundAmount === "number") return order.refundAmount;
+    return order.items.reduce((sum, it) => sum + (it.price * (it.returnedQty || 0)), 0);
+  }
+  if (order.returnType === "full_offline" || order.returnType === "cancelled_online") {
+    if (typeof order.refundAmount === "number") return order.refundAmount;
+    return order.items.reduce((sum, it) => sum + (it.price * (it.qty || 0)), 0);
+  }
+  return 0;
+};
+
 const mockOrders: Order[] = [
   // Online order example (all good)
   {
@@ -57,7 +70,8 @@ const mockOrders: Order[] = [
       { id: "a1", name: "Hộp Đựng Thực Phẩm Interlock, 1300ml, 107x185mm - LocknLock - INL402W", variant: "White", price: 129000, qty: 2, image: productImage },
       { id: "a2", name: "HAP731 Bình nước Pet L L 1 5L", variant: "Black", price: 459000, qty: 1, image: productImage }
     ],
-    total: 717000
+    total: 717000,
+    pointsUsedAtPayment: 0
   },
   // Online order with partial return: one of the items returned
   {
@@ -69,10 +83,11 @@ const mockOrders: Order[] = [
       { id: "3", name: "Hộp Thủy Tinh LocknLock Rose Glass 320ml Màu Anh Đào - LLG246", variant: "Clear", price: 49000, qty: 4, image: productImage, returnedQty: 2 },
       { id: "4", name: "Bình đựng nước nhựa để bàn ăn 1.5L Màu trắng HAP731", variant: "Blue", price: 559000, qty: 1, image: productImage }
     ],
-    // total reflects the amount after refund (only kept items counted)
-    total: 49_000 * 2 + 559_000,
+    // total is the original payment total (do not subtract refund)
+    total: 49_000 * 4 + 559_000,
     returnType: "partial_online",
-    refundAmount: 49_000 * 2
+    refundAmount: 49_000 * 2,
+    pointsUsedAtPayment: 1000
   },
   // Offline order with full return at store: cancelled, points deducted
   {
@@ -85,9 +100,10 @@ const mockOrders: Order[] = [
       { id: "1", name: "Bình nước 2.1L LocknLock, 2 Màu (Xanh Dương, Xanh Lá) - P-00052", variant: "2.1L", price: 399000, qty: 1, image: productImage },
       { id: "2", name: "Hộp Đựng Thực Phẩm Interlock, 1300ml, 107x185mm - LocknLock - INL402W", variant: "1300ml", price: 139000, qty: 2, image: productImage }
     ],
-    total: 0,
+    total: 399000 * 1 + 139000 * 2,
     returnType: "full_offline",
-    pointsDeducted: Math.floor((399000 * 1 + 139000 * 2) * 0.01)
+    pointsDeducted: Math.floor((399000 * 1 + 139000 * 2) * 0.01),
+    pointsUsedAtPayment: 0
   },
   // Online order fully cancelled: deduct loyalty points
   {
@@ -99,10 +115,11 @@ const mockOrders: Order[] = [
       { id: "b1", name: "HAP731 Bình nước Pet L L 1 5L", variant: "Silver", price: 329000, qty: 1, image: productImage },
       { id: "b2", name: "Hộp Thủy Tinh LocknLock Rose Glass 320ml Màu Anh Đào - LLG246", variant: "Clear", price: 99000, qty: 2, image: productImage }
     ],
-    total: 0,
+    total: 329000 + 99000 * 2,
     returnType: "cancelled_online",
     refundAmount: 329000 + 99000 * 2,
-    pointsDeducted: Math.floor((329000 + 99000 * 2) * 0.01)
+    pointsDeducted: Math.floor((329000 + 99000 * 2) * 0.01),
+    pointsUsedAtPayment: 500
   },
   // Online partial return with remaining quantity still returnable
   {
@@ -114,9 +131,10 @@ const mockOrders: Order[] = [
       { id: "c1", name: "Hộp Thủy Tinh LocknLock Rose Glass 320ml Màu Anh Đào - LLG246", variant: "Clear", price: 59000, qty: 4, returnedQty: 2, image: productImage },
       { id: "c2", name: "HAP731 Bình nước Pet L L 1 5L", variant: "White", price: 459000, qty: 1, image: productImage }
     ],
-    total: 59_000 * 2 + 459_000,
+    total: 59_000 * 4 + 459_000,
     returnType: "partial_online",
-    refundAmount: 59_000 * 2
+    refundAmount: 59_000 * 2,
+    pointsUsedAtPayment: 2000
   }
 ];
 
@@ -142,29 +160,28 @@ const OrderCard = ({ order }: { order: Order }) => {
         )}
       </div>
 
-      <div className="text-[11px] text-muted-foreground mt-3 space-y-1">
-        <p>{new Date(order.date).toLocaleDateString("vi-VN")}</p>
-        <p className="inline-flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> {order.status}</p>
-        {order.store && <p>Store: {order.store}</p>}
+      <div className="mt-3 space-y-1">
+        <p className="text-sm text-foreground font-medium">{new Date(order.date).toLocaleDateString("vi-VN")}</p>
+        <p className="text-sm text-foreground font-medium inline-flex items-center gap-1"><Truck className="w-3.5 h-3.5" /> {order.status}</p>
+        {order.store && <p className="text-sm text-foreground font-medium">Store: {order.store}</p>}
       </div>
 
       <div className="mt-4 space-y-4">
-        {order.items.map((item) => (
-          <div key={item.id} className="flex gap-3">
+        {order.items.map((item, idx) => (
+          <div key={item.id} className={`flex gap-3 ${idx > 0 ? 'pt-4 border-t border-border' : ''}`}>
             <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded-lg" />
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium leading-tight line-clamp-2">{item.name}</p>
               <p className="text-[11px] text-muted-foreground mt-1">{item.variant}</p>
               <p className="text-sm mt-2">{formatCurrency(item.price)} <span className="text-muted-foreground">/ {item.qty}ea</span></p>
               {order.returnType === "partial_online" && item.returnedQty ? (
-                <div className="mt-1 flex items-center gap-2">
-                  <Badge variant="destructive" className="h-5 px-2 text-[10px] rounded-full">Returned</Badge>
-                  <span className="text-[11px] text-muted-foreground">Refunded {formatCurrency(item.price * item.returnedQty)} - {calcReturnedItemPoints(item)}P</span>
+                <div className="mt-2 flex items-center gap-2">
+                  <Badge variant="destructive" className="h-5 px-2 text-[10px] rounded-full min-w-[80px] justify-center">Returned</Badge>
                 </div>
               ) : null}
               {(!item.returnedQty || item.returnedQty < (item.qty || 0)) && (
                 <div className="mt-1 flex items-center gap-2">
-                  <Badge className="h-5 px-2 text-[10px] rounded-full bg-blue-50 text-blue-600 border border-blue-200">+{calcItemPoints(item)}P</Badge>
+                  <Badge className="h-5 px-2 text-[10px] rounded-full bg-blue-50 text-blue-600 border border-blue-200 min-w-[80px] justify-center">+{calcItemPoints(item)}P</Badge>
                 </div>
               )}
               {!isOffline && order.status !== "Returned" && (
@@ -174,8 +191,8 @@ const OrderCard = ({ order }: { order: Order }) => {
                   return (
                     <div className="flex items-center justify-between mt-2">
                       <div className="flex gap-2">
-                        <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs">Return Request</Button>
-                        <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs">Exchange Request</Button>
+                        <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs min-w-[120px]">Return Request</Button>
+                        <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs min-w-[120px]">Exchange Request</Button>
                       </div>
                       {item.returnedQty ? (
                         <span className="text-[11px] text-muted-foreground">Remaining eligible: {remaining}</span>
@@ -189,25 +206,50 @@ const OrderCard = ({ order }: { order: Order }) => {
         ))}
       </div>
 
-      <div className="flex items-center justify-between mt-4">
+      <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
         <span className="text-sm">Total Amount</span>
         <span className="text-sm font-semibold text-destructive">{formatCurrency(order.total)}</span>
       </div>
 
-      {order.returnType === "partial_online" && (
+      {(order.returnType === "partial_online" || order.returnType === "full_offline" || order.returnType === "cancelled_online") && (
         <Card className="p-3 mt-3 bg-muted/40 border">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-sm">Refund Amount</span>
-            <span className="font-medium">{formatCurrency(order.refundAmount || 0)}</span>
+          <p className="text-sm font-medium mb-2">Returned Items</p>
+          <div className="space-y-2">
+            {order.returnType === "partial_online"
+              ? order.items.filter(it => it.returnedQty).map((it) => (
+                  <div key={it.id} className="flex items-center justify-between text-sm">
+                    <span className="line-clamp-1 pr-2">{it.name}</span>
+                    <div className="flex items-center gap-2 whitespace-nowrap">
+                      <span className="text-[11px] text-muted-foreground">{it.returnedQty} × {formatCurrency(it.price)}</span>
+                      <span className="font-medium">{formatCurrency((it.returnedQty || 0) * it.price)}</span>
+                    </div>
+                  </div>
+                ))
+              : order.items.map((it) => (
+                  <div key={it.id} className="flex items-center justify-between text-sm">
+                    <span className="line-clamp-1 pr-2">{it.name}</span>
+                    <div className="flex items-center gap-2 whitespace-nowrap">
+                      <span className="text-[11px] text-muted-foreground">{it.qty} × {formatCurrency(it.price)}</span>
+                      <span className="font-medium">{formatCurrency((it.qty || 0) * it.price)}</span>
+                    </div>
+                  </div>
+                ))}
           </div>
-          <div className="flex items-center justify-between text-sm mt-1">
-            <span className="text-sm">Refund Points</span>
-            <span className="font-medium">-{refundedPoints}P</span>
+          <div className="flex items-center justify-between text-sm mt-3 pt-2 border-t border-border">
+            <span className="text-sm">Total Refund</span>
+            <span className="font-semibold text-destructive">{formatCurrency(computeRefundTotal(order))}</span>
           </div>
+          {order.pointsUsedAtPayment ? (
+            <div className="flex items-center justify-between text-sm mt-1">
+              <span className="text-sm">Total Point Refund</span>
+              <span className="font-medium">{order.pointsUsedAtPayment}P</span>
+            </div>
+          ) : null}
         </Card>
       )}
 
-      {!isOffline && order.returnType !== "partial_online" && order.status !== "Cancelled" && (
+      {/* Hide for any returned orders (partial or full) */}
+      {!isOffline && order.status !== "Returned" && order.returnType !== "partial_online" && order.returnType !== "cancelled_online" && (
         <div className="grid grid-cols-2 gap-3 mt-4">
           <Button variant="outline" className="rounded-lg text-xs h-9">Write a Review</Button>
           <Button className="rounded-lg text-xs h-9">Shipment Tracking</Button>
@@ -241,6 +283,15 @@ const OrderHistory = () => {
   const [tmpChannels, setTmpChannels] = useState<string[]>([]);
   const [tmpStartDate, setTmpStartDate] = useState<string>("");
   const [tmpEndDate, setTmpEndDate] = useState<string>("");
+
+  // Refs to trigger native date pickers via the calendar icons
+  const startDateInputRef = useRef<HTMLInputElement>(null);
+  const endDateInputRef = useRef<HTMLInputElement>(null);
+
+  // Live validation for temporary date range
+  const todayStr = new Date().toISOString().split('T')[0];
+  const tmpEndAfterToday = Boolean(tmpEndDate && tmpEndDate > todayStr);
+  const tmpStartAfterEnd = Boolean(tmpStartDate && tmpEndDate && tmpStartDate > tmpEndDate);
 
   const statusOptions = [
     "Completed",
@@ -290,10 +341,20 @@ const OrderHistory = () => {
     setTmpEndDate(endDate);
   };
   const applyTempToApplied = () => {
+    // Enforce date rules before applying
+    const todayStr = new Date().toISOString().split('T')[0];
+    let nextStart = tmpStartDate;
+    let nextEnd = tmpEndDate;
+    if (nextEnd && nextEnd > todayStr) nextEnd = todayStr; // end date cannot exceed today
+    if (nextStart && nextEnd && nextStart > nextEnd) {
+      // if invalid, clamp start to end
+      nextStart = nextEnd;
+    }
+
     setSelectedStatuses(tmpStatuses);
     setSelectedChannels(tmpChannels);
-    setStartDate(tmpStartDate);
-    setEndDate(tmpEndDate);
+    setStartDate(nextStart);
+    setEndDate(nextEnd);
     setIsFilterOpen(false);
   };
   return (
@@ -335,13 +396,48 @@ const OrderHistory = () => {
                   <div className="grid grid-cols-2 gap-3">
                     <div className="relative">
                       <p className="text-xs text-muted-foreground mb-1">Start Date</p>
-                      <Input type="date" value={tmpStartDate} onChange={(e) => setTmpStartDate(e.target.value)} className="pr-10" />
-                      <Calendar className="w-4 h-4 text-muted-foreground absolute right-3 bottom-3" />
+                      <Input
+                        ref={startDateInputRef}
+                        type="date"
+                        value={tmpStartDate}
+                        onChange={(e) => setTmpStartDate(e.target.value)}
+                        className={`pr-10 [&::-webkit-calendar-picker-indicator]:hidden ${tmpStartAfterEnd ? 'border-destructive' : ''}`}
+                        max={tmpEndDate || todayStr}
+                        aria-invalid={tmpStartAfterEnd}
+                      />
+                      <Calendar
+                        className="w-4 h-4 text-muted-foreground absolute right-3 bottom-3 cursor-pointer"
+                        onClick={() => {
+                          const el = startDateInputRef.current as any;
+                          if (el?.showPicker) el.showPicker(); else startDateInputRef.current?.focus();
+                        }}
+                      />
+                      {tmpStartAfterEnd && (
+                        <p className="mt-1 text-[11px] text-destructive">Start date cannot be after end date.</p>
+                      )}
                     </div>
                     <div className="relative">
                       <p className="text-xs text-muted-foreground mb-1">End Date</p>
-                      <Input type="date" value={tmpEndDate} onChange={(e) => setTmpEndDate(e.target.value)} className="pr-10" />
-                      <Calendar className="w-4 h-4 text-muted-foreground absolute right-3 bottom-3" />
+                      <Input
+                        ref={endDateInputRef}
+                        type="date"
+                        value={tmpEndDate}
+                        onChange={(e) => setTmpEndDate(e.target.value)}
+                        className={`pr-10 [&::-webkit-calendar-picker-indicator]:hidden ${(tmpEndAfterToday || tmpStartAfterEnd) ? 'border-destructive' : ''}`}
+                        min={tmpStartDate || undefined}
+                        max={todayStr}
+                        aria-invalid={tmpEndAfterToday || tmpStartAfterEnd}
+                      />
+                      <Calendar
+                        className="w-4 h-4 text-muted-foreground absolute right-3 bottom-3 cursor-pointer"
+                        onClick={() => {
+                          const el = endDateInputRef.current as any;
+                          if (el?.showPicker) el.showPicker(); else endDateInputRef.current?.focus();
+                        }}
+                      />
+                      {tmpEndAfterToday && (
+                        <p className="mt-1 text-[11px] text-destructive">End date cannot be in the future.</p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -381,7 +477,7 @@ const OrderHistory = () => {
                 </div>
                 <div className="flex items-center justify-end gap-2 pt-2">
                   <Button variant="outline" onClick={() => { setTmpStatuses([]); setTmpChannels([]); setTmpStartDate(""); setTmpEndDate(""); }} className="rounded-lg h-11 px-6">Reset</Button>
-                  <Button onClick={applyTempToApplied} className="rounded-lg h-11 px-6">Apply</Button>
+                  <Button onClick={applyTempToApplied} disabled={tmpEndAfterToday || tmpStartAfterEnd} className="rounded-lg h-11 px-6">Apply</Button>
                 </div>
               </div>
             </DialogContent>
