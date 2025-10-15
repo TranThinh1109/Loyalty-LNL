@@ -194,9 +194,6 @@ const OrderCard = ({ order }: { order: Order }) => {
                         <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs min-w-[120px]">Return Request</Button>
                         <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs min-w-[120px]">Exchange Request</Button>
                       </div>
-                      {item.returnedQty ? (
-                        <span className="text-[11px] text-muted-foreground">Remaining eligible: {remaining}</span>
-                      ) : null}
                     </div>
                   );
                 })()
@@ -213,24 +210,27 @@ const OrderCard = ({ order }: { order: Order }) => {
 
       {(order.returnType === "partial_online" || order.returnType === "full_offline" || order.returnType === "cancelled_online") && (
         <Card className="p-3 mt-3 bg-muted/40 border">
-          <p className="text-sm font-medium mb-2">Returned Items</p>
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-sm font-medium">Returned Items</p>
+            <span className="text-[11px] text-foreground font-medium">Total</span>
+          </div>
           <div className="space-y-2">
             {order.returnType === "partial_online"
               ? order.items.filter(it => it.returnedQty).map((it) => (
                   <div key={it.id} className="flex items-center justify-between text-sm">
                     <span className="line-clamp-1 pr-2">{it.name}</span>
-                    <div className="flex items-center gap-2 whitespace-nowrap">
+                    <div className="flex items-center gap-6 whitespace-nowrap min-w-[220px] justify-end">
                       <span className="text-[11px] text-muted-foreground">{it.returnedQty} × {formatCurrency(it.price)}</span>
-                      <span className="font-medium">{formatCurrency((it.returnedQty || 0) * it.price)}</span>
+                      <span className="font-medium text-right">{formatCurrency((it.returnedQty || 0) * it.price)}</span>
                     </div>
                   </div>
                 ))
               : order.items.map((it) => (
                   <div key={it.id} className="flex items-center justify-between text-sm">
                     <span className="line-clamp-1 pr-2">{it.name}</span>
-                    <div className="flex items-center gap-2 whitespace-nowrap">
+                    <div className="flex items-center gap-6 whitespace-nowrap min-w-[220px] justify-end">
                       <span className="text-[11px] text-muted-foreground">{it.qty} × {formatCurrency(it.price)}</span>
-                      <span className="font-medium">{formatCurrency((it.qty || 0) * it.price)}</span>
+                      <span className="font-medium text-right">{formatCurrency((it.qty || 0) * it.price)}</span>
                     </div>
                   </div>
                 ))}

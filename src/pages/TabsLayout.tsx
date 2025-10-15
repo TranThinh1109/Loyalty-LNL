@@ -6,6 +6,7 @@ import ReferralProgress from "@/components/ReferralProgress";
 import InvitationHistory from "@/components/InvitationHistory";
 import Reviews from "./Reviews";
 import OrderHistory from "./OrderHistory";
+import MyAccount from "./MyAccount";
 
 const TabsLayout = () => {
   const referralCode = "LNL - 4PNO0";
@@ -32,8 +33,14 @@ const TabsLayout = () => {
 
       {/* Tabs Navigation */}
       <div className="sticky top-[57px] z-40 bg-background border-b border-border">
-        <Tabs defaultValue="referral" className="max-w-2xl mx-auto">
-          <TabsList className="w-full grid grid-cols-3 rounded-none bg-transparent h-12">
+        <Tabs defaultValue="account" className="max-w-2xl mx-auto">
+          <TabsList className="w-full grid grid-cols-4 rounded-none bg-transparent h-12">
+            <TabsTrigger 
+              value="account"
+              className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
+            >
+              My Account
+            </TabsTrigger>
             <TabsTrigger 
               value="referral"
               className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
@@ -53,6 +60,11 @@ const TabsLayout = () => {
               Order History
             </TabsTrigger>
           </TabsList>
+
+          {/* My Account */}
+          <TabsContent value="account" className="mt-0">
+            <MyAccount onGoToOrders={() => document.querySelector('[data-value="orders"]')?.dispatchEvent(new Event('click', { bubbles: true }))} />
+          </TabsContent>
 
           {/* Referral Tab Content */}
           <TabsContent value="referral" className="mt-0">
