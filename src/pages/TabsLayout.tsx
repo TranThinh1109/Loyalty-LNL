@@ -63,7 +63,10 @@ const TabsLayout = () => {
 
           {/* My Account */}
           <TabsContent value="account" className="mt-0">
-            <MyAccount onGoToOrders={() => document.querySelector('[data-value="orders"]')?.dispatchEvent(new Event('click', { bubbles: true }))} />
+            <MyAccount
+              onGoToOrders={() => document.querySelector('[data-value="orders"]')?.dispatchEvent(new Event('click', { bubbles: true }))}
+              onGoToReviews={() => document.querySelector('[data-value="reviews"]')?.dispatchEvent(new Event('click', { bubbles: true }))}
+            />
           </TabsContent>
 
           {/* Referral Tab Content */}

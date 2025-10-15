@@ -10,9 +10,10 @@ import product2 from "@/assets/product2.jpg";
 
 type MyAccountProps = {
   onGoToOrders?: () => void;
+  onGoToReviews?: () => void;
 };
 
-const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
+const MyAccount = ({ onGoToOrders, onGoToReviews }: MyAccountProps) => {
   const locknlockBlue = "#0068b7"; // primary accent
   const memberBarcode = "9900 1234 5678";
 
@@ -164,7 +165,10 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
       {/* Secondary shortcuts */}
       {/* Reviews slider */}
       <section className="mt-6">
-        <h2 className="text-base font-semibold mb-3">Reviews</h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-base font-semibold">Reviews</h2>
+          <button onClick={onGoToReviews} className="text-sm text-[#0068b7] hover:underline">View more</button>
+        </div>
         <div className="relative">
           <button onClick={() => scrollRow(reviewsRef, "left")} className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">‹</button>
           <button onClick={() => scrollRow(reviewsRef, "right")} className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">›</button>
@@ -172,8 +176,7 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
           {[
             { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
             { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502" },
-            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
-            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502" }
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" }
           ].map((product, i) => (
             <Card key={i} className="min-w-[120px] w-[120px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
               <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-md" />
