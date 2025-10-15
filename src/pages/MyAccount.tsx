@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Bell, Gift, ShoppingBag, TicketPercent } from "lucide-react";
 import productImage from "@/assets/product-bottles.jpg";
+import product1 from "@/assets/product1.jpg";
+import product2 from "@/assets/product2.jpg";
 
 type MyAccountProps = {
   onGoToOrders?: () => void;
@@ -167,10 +169,15 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
           <button onClick={() => scrollRow(reviewsRef, "left")} className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">‹</button>
           <button onClick={() => scrollRow(reviewsRef, "right")} className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">›</button>
           <div ref={reviewsRef} className="flex gap-3 overflow-x-auto md:overflow-x-hidden pb-2 scroll-smooth">
-          {[1,2,3,4].map((i) => (
+          {[
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
+            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502" },
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
+            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502" }
+          ].map((product, i) => (
             <Card key={i} className="min-w-[200px] md:min-w-0 md:basis-1/3 p-3 flex-shrink-0">
-              <img src={productImage} alt={`Product ${i}`} className="w-full h-28 object-cover rounded-md" />
-              <p className="mt-2 text-sm font-medium line-clamp-2">Product {i} name for review</p>
+              <img src={product.img} alt={product.name} className="w-full h-28 object-cover rounded-md" />
+              <p className="mt-2 text-sm font-medium line-clamp-2">{product.name}</p>
               <Button size="sm" className="mt-2 rounded-lg text-[11px]">Review to get 200 points</Button>
             </Card>
           ))}
@@ -185,11 +192,17 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
           <button onClick={() => scrollRow(wishlistRef, "left")} className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">‹</button>
           <button onClick={() => scrollRow(wishlistRef, "right")} className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">›</button>
           <div ref={wishlistRef} className="flex gap-3 overflow-x-auto md:overflow-x-hidden pb-2 scroll-smooth">
-          {[1,2,3,4,5].map((i) => (
+          {[
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" }
+          ].map((product, i) => (
             <Card key={i} className="min-w-[180px] md:min-w-0 md:basis-1/3 p-3 flex-shrink-0">
-              <div className="w-full h-28 bg-secondary rounded-md" />
-              <p className="mt-2 text-sm font-medium line-clamp-2">Wishlist product {i}</p>
-              <p className="text-sm font-semibold mt-1">199.000 ₫</p>
+              <img src={product.img} alt={product.name} className="w-full h-28 object-cover rounded-md" />
+              <p className="mt-2 text-sm font-medium line-clamp-2">{product.name}</p>
+              <p className="text-sm font-semibold mt-1">{product.price}</p>
               <Button size="sm" variant="outline" className="mt-2 rounded-lg text-[11px]">Add to cart</Button>
             </Card>
           ))}
@@ -204,11 +217,18 @@ const MyAccount = ({ onGoToOrders }: MyAccountProps) => {
           <button onClick={() => scrollRow(viewedRef, "left")} className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">‹</button>
           <button onClick={() => scrollRow(viewedRef, "right")} className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">›</button>
           <div ref={viewedRef} className="flex gap-3 overflow-x-auto md:overflow-x-hidden pb-2 scroll-smooth">
-          {[1,2,3,4,5,6].map((i) => (
+          {[
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
+            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" }
+          ].map((product, i) => (
             <Card key={i} className="min-w-[180px] md:min-w-0 md:basis-1/3 p-3 flex-shrink-0">
-              <div className="w-full h-28 bg-secondary rounded-md" />
-              <p className="mt-2 text-sm font-medium line-clamp-2">Viewed product {i}</p>
-              <p className="text-sm font-semibold mt-1">299.000 ₫</p>
+              <img src={product.img} alt={product.name} className="w-full h-28 object-cover rounded-md" />
+              <p className="mt-2 text-sm font-medium line-clamp-2">{product.name}</p>
+              <p className="text-sm font-semibold mt-1">{product.price}</p>
               <Button size="sm" variant="outline" className="mt-2 rounded-lg text-[11px]">Add to cart</Button>
             </Card>
           ))}
