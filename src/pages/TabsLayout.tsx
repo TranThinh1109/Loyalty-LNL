@@ -5,6 +5,7 @@ import CopyableField from "@/components/CopyableField";
 import ReferralProgress from "@/components/ReferralProgress";
 import InvitationHistory from "@/components/InvitationHistory";
 import Reviews from "./Reviews";
+import OrderHistory from "./OrderHistory";
 
 const TabsLayout = () => {
   const referralCode = "LNL - 4PNO0";
@@ -32,7 +33,7 @@ const TabsLayout = () => {
       {/* Tabs Navigation */}
       <div className="sticky top-[57px] z-40 bg-background border-b border-border">
         <Tabs defaultValue="referral" className="max-w-2xl mx-auto">
-          <TabsList className="w-full grid grid-cols-2 rounded-none bg-transparent h-12">
+          <TabsList className="w-full grid grid-cols-3 rounded-none bg-transparent h-12">
             <TabsTrigger 
               value="referral"
               className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
@@ -44,6 +45,12 @@ const TabsLayout = () => {
               className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
             >
               Reviews
+            </TabsTrigger>
+            <TabsTrigger 
+              value="orders"
+              className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
+            >
+              Order History
             </TabsTrigger>
           </TabsList>
 
@@ -81,6 +88,11 @@ const TabsLayout = () => {
           {/* Reviews Tab Content */}
           <TabsContent value="reviews" className="mt-0">
             <Reviews />
+          </TabsContent>
+
+          {/* Order History Tab Content */}
+          <TabsContent value="orders" className="mt-0">
+            <OrderHistory />
           </TabsContent>
         </Tabs>
       </div>
