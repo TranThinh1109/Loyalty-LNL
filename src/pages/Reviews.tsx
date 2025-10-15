@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import productImage from "@/assets/product-bottles.jpg";
-
 interface Product {
   id: string;
   name: string;
@@ -13,73 +12,64 @@ interface Product {
   deliveryDate: string;
   pointsReward: number;
 }
-
 const Reviews = () => {
   // Mock data - in real app this would come from API
-  const productsToReview: Product[] = [
-    {
-      id: "1",
-      name: "Miếng dán treo tranh Command™ 17206 - 2 màu (Trắng, Đen) - Chịu lực 7.2 kg - 8 miếng/vỉ",
-      image: productImage,
-      price: 1756000,
-      deliveryDate: "2025-10-01", // Still has days left
-      pointsReward: 200,
-    },
-    {
-      id: "2",
-      name: "Bình nước nhựa thể thao LocknLock 1.05L có ống hút - 3 màu - ABF926",
-      image: productImage,
-      price: 1756000,
-      deliveryDate: "2024-02-16", // Expired
-      pointsReward: 200,
-    },
-    {
-      id: "3",
-      name: "Bình nước nhựa thể thao LocknLock 1.05L có ống hút - 3 màu - ABF926",
-      image: productImage,
-      price: 1756000,
-      deliveryDate: "2025-09-20", // Still has days left
-      pointsReward: 200,
-    },
-  ];
-
-  const writtenReviews: Product[] = [
-    {
-      id: "4",
-      name: "Bình nước nhựa thể thao LocknLock 1.05L có ống hút - 3 màu - ABF926",
-      image: productImage,
-      price: 1756000,
-      deliveryDate: "2024-01-10",
-      pointsReward: 200,
-    },
-  ];
-
+  const productsToReview: Product[] = [{
+    id: "1",
+    name: "Miếng dán treo tranh Command™ 17206 - 2 màu (Trắng, Đen) - Chịu lực 7.2 kg - 8 miếng/vỉ",
+    image: productImage,
+    price: 1756000,
+    deliveryDate: "2025-10-01",
+    // Still has days left
+    pointsReward: 200
+  }, {
+    id: "2",
+    name: "Bình nước nhựa thể thao LocknLock 1.05L có ống hút - 3 màu - ABF926",
+    image: productImage,
+    price: 1756000,
+    deliveryDate: "2024-02-16",
+    // Expired
+    pointsReward: 200
+  }, {
+    id: "3",
+    name: "Bình nước nhựa thể thao LocknLock 1.05L có ống hút - 3 màu - ABF926",
+    image: productImage,
+    price: 1756000,
+    deliveryDate: "2025-09-20",
+    // Still has days left
+    pointsReward: 200
+  }];
+  const writtenReviews: Product[] = [{
+    id: "4",
+    name: "Bình nước nhựa thể thao LocknLock 1.05L có ống hút - 3 màu - ABF926",
+    image: productImage,
+    price: 1756000,
+    deliveryDate: "2024-01-10",
+    pointsReward: 200
+  }];
   const calculateDaysLeft = (deliveryDate: string) => {
     const delivery = new Date(deliveryDate);
     const deadline = new Date(delivery);
     deadline.setDate(deadline.getDate() + 30);
-    
     const today = new Date();
     const diffTime = deadline.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    
     return diffDays > 0 ? diffDays : 0;
   };
-
-  const ProductCard = ({ product, showReviewButton = true }: { product: Product; showReviewButton?: boolean }) => {
+  const ProductCard = ({
+    product,
+    showReviewButton = true
+  }: {
+    product: Product;
+    showReviewButton?: boolean;
+  }) => {
     const daysLeft = calculateDaysLeft(product.deliveryDate);
     const isExpired = daysLeft === 0;
-
-    return (
-      <Card className="p-4 mb-4 rounded-xl">
+    return <Card className="p-4 mb-4 rounded-xl">
         <div className="flex gap-3">
           {/* Product Image - Left aligned */}
           <div className="flex-shrink-0">
-            <img 
-              src={product.image} 
-              alt={product.name}
-              className="w-20 h-20 object-cover rounded-lg"
-            />
+            <img src={product.image} alt={product.name} className="w-20 h-20 object-cover rounded-lg" />
           </div>
 
           {/* Product Info - Constrained to image width */}
@@ -96,9 +86,8 @@ const Reviews = () => {
               </p>
               
               {/* Days Left - Only show if not expired and showReviewButton is true */}
-              {showReviewButton && !isExpired && (
-                <div className="flex items-center gap-1">
-                  <p className="text-xs text-muted-foreground">
+              {showReviewButton && !isExpired && <div className="flex items-center gap-1">
+                  <p className="text-xs text-muted-foreground py-px font-thin">
                     Chỉ còn <span className="font-semibold text-primary">{daysLeft} ngày</span> để nhận xu thưởng
                   </p>
                   <TooltipProvider>
@@ -111,39 +100,23 @@ const Reviews = () => {
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
-                </div>
-              )}
+                </div>}
             </div>
 
             {/* Review Button - Aligned to the right and vertically centered */}
-            {showReviewButton && (
-              <div className="flex justify-end items-center mt-5">
-                {isExpired ? (
-                  <Button 
-                    size="sm"
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap"
-                  >
+            {showReviewButton && <div className="flex justify-end items-center mt-5">
+                {isExpired ? <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap">
                     Write a Review
-                  </Button>
-                ) : (
-                  <Button 
-                    size="sm"
-                    className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap flex items-center gap-1"
-                  >
+                  </Button> : <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap flex items-center gap-1">
                     <Coins className="w-3 h-3" />
                     Review to get {product.pointsReward}
-                  </Button>
-                )}
-              </div>
-            )}
+                  </Button>}
+              </div>}
           </div>
         </div>
-      </Card>
-    );
+      </Card>;
   };
-
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-card border-b border-border px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between max-w-2xl mx-auto">
@@ -170,9 +143,7 @@ const Reviews = () => {
           </TabsList>
 
           <TabsContent value="to-write" className="mt-4">
-            {productsToReview.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+            {productsToReview.map(product => <ProductCard key={product.id} product={product} />)}
             
             <p className="text-xs text-muted-foreground text-center mt-6 px-4 leading-relaxed">
               Reviews containing irrelevant photos/videos or those that may cause discomfort to others may be deleted without notice.
@@ -180,9 +151,7 @@ const Reviews = () => {
           </TabsContent>
 
           <TabsContent value="written" className="mt-4">
-            {writtenReviews.map((product) => (
-              <ProductCard key={product.id} product={product} showReviewButton={false} />
-            ))}
+            {writtenReviews.map(product => <ProductCard key={product.id} product={product} showReviewButton={false} />)}
             
             <p className="text-xs text-muted-foreground text-center mt-6 px-4 leading-relaxed">
               Reviews containing irrelevant photos/videos or those that may cause discomfort to others may be deleted without notice.
@@ -216,8 +185,6 @@ const Reviews = () => {
           </div>
         </div>
       </nav>
-    </div>
-  );
+    </div>;
 };
-
 export default Reviews;
