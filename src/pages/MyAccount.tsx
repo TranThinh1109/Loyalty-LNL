@@ -1,9 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Bell, Gift, ShoppingBag, TicketPercent, Users, Headphones, User, MapPin } from "lucide-react";
+import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle } from "lucide-react";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
 import product2 from "@/assets/product2.jpg";
@@ -15,11 +15,14 @@ type MyAccountProps = {
   onGoToCustomerService?: () => void;
   onEditProfile?: () => void;
   onEditAddress?: () => void;
+  onGoToPointHistory?: () => void;
+  onGoToRedemptionStore?: () => void;
 };
 
-const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomerService, onEditProfile, onEditAddress }: MyAccountProps) => {
+const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomerService, onEditProfile, onEditAddress, onGoToPointHistory, onGoToRedemptionStore }: MyAccountProps) => {
   const locknlockBlue = "#0068b7"; // primary accent
   const memberBarcode = "9900 1234 5678";
+  const [activeTab, setActiveTab] = useState<'consultation' | 'inspection'>('consultation');
 
   const renderBarcode = (code: string, height: number, barWidth = 2) => {
     const normalized = code.replace(/\s+/g, "");
@@ -140,57 +143,60 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
 
         {/* Quick actions - Mobile: 2 rows (4+4), Desktop: slider */}
         <div className="mt-4">
-          {/* Mobile: Grid layout - 2 rows, 4 items each */}
-          <div className="md:hidden grid grid-cols-4 gap-3">
-            <button onClick={onGoToOrders} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <ShoppingBag className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">My Order</span>
-            </button>
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <Gift className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">Loyalty Program</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <TicketPercent className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">My voucher</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <Bell className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">Thông báo</span>
-            </div>
-            <button onClick={onGoToReferral} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <Users className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">Referral</span>
-            </button>
-            <button onClick={onGoToCustomerService} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <Headphones className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">Customer Service</span>
-            </button>
-            <button onClick={onEditProfile} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <User className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">Edit Profile</span>
-            </button>
-            <button onClick={onEditAddress} className="flex flex-col items-center gap-2">
-              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <MapPin className="w-5 h-5" style={{ color: locknlockBlue }} />
-              </div>
-              <span className="text-[10px] text-center">Edit Address</span>
-            </button>
-          </div>
+                  {/* Mobile: Grid layout - 2 rows, 4 items each */}
+                  <div className="md:hidden grid grid-cols-4 gap-3">
+                    {/* Row 1 */}
+                    <button onClick={onGoToOrders} className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <ShoppingBag className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">My Order</span>
+                    </button>
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <TicketPercent className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">My Voucher</span>
+                    </div>
+                    <button onClick={onGoToPointHistory} className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <Gift className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">Point History</span>
+                    </button>
+                    <button onClick={onGoToRedemptionStore} className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <Store className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">Redemption Store</span>
+                    </button>
+                    
+                    {/* Row 2 */}
+                    <button onClick={onGoToCustomerService} className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <CreditCard className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">Membership</span>
+                    </button>
+                    <button onClick={onGoToReferral} className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <Users className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">Referral</span>
+                    </button>
+                    <div className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <Bell className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">Notifications</span>
+                    </div>
+                    <button onClick={onEditAddress} className="flex flex-col items-center gap-2">
+                      <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <MapPin className="w-5 h-5" style={{ color: locknlockBlue }} />
+                      </div>
+                      <span className="text-[10px] text-center">Edit Address</span>
+                    </button>
+                  </div>
 
           {/* Desktop: Slider layout */}
           <div className="hidden md:block relative">
@@ -206,56 +212,56 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
             >
               ›
             </button>
-            <div ref={quickActionsRef} className="flex gap-4 overflow-x-hidden pb-2 scroll-smooth">
-              <button onClick={onGoToOrders} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">My Order</span>
-              </button>
-              <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">Loyalty Program</span>
-              </div>
-              <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">My voucher</span>
-              </div>
-              <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">Thông báo</span>
-              </div>
-              <button onClick={onGoToReferral} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <Users className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">Referral</span>
-              </button>
-              <button onClick={onGoToCustomerService} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <Headphones className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">Customer Service</span>
-              </button>
-              <button onClick={onEditProfile} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <User className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">Edit Profile</span>
-              </button>
-              <button onClick={onEditAddress} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                  <MapPin className="w-6 h-6" style={{ color: locknlockBlue }} />
-                </div>
-                <span className="text-xs text-center">Edit Address</span>
-              </button>
-            </div>
+                    <div ref={quickActionsRef} className="flex gap-4 overflow-x-hidden pb-2 scroll-smooth">
+                      <button onClick={onGoToOrders} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">My Order</span>
+                      </button>
+                      <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">My Voucher</span>
+                      </div>
+                      <button onClick={onGoToPointHistory} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">Point History</span>
+                      </button>
+                      <button onClick={onGoToRedemptionStore} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <Store className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">Redemption Store</span>
+                      </button>
+                      <button onClick={onGoToCustomerService} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <CreditCard className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">Membership</span>
+                      </button>
+                      <button onClick={onGoToReferral} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <Users className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">Referral</span>
+                      </button>
+                      <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">Notifications</span>
+                      </div>
+                      <button onClick={onEditAddress} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                          <MapPin className="w-6 h-6" style={{ color: locknlockBlue }} />
+                        </div>
+                        <span className="text-xs text-center">Edit Address</span>
+                      </button>
+                    </div>
           </div>
         </div>
       </Card>
@@ -286,30 +292,34 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
         </div>
       </section>
 
-      {/* Wishlist slider */}
-      <section className="mt-6">
-        <h2 className="text-base font-semibold mb-3">Wishlist</h2>
-        <div className="relative">
-          <button onClick={() => scrollRow(wishlistRef, "left")} className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">‹</button>
-          <button onClick={() => scrollRow(wishlistRef, "right")} className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">›</button>
-          <div ref={wishlistRef} className="flex gap-3 overflow-x-auto md:overflow-x-hidden pb-2 scroll-smooth">
-          {[
-            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
-            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
-            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
-            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
-            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" }
-          ].map((product, i) => (
-            <Card key={i} className="min-w-[120px] w-[120px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
-              <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-md" />
-              <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight">{product.name}</p>
-              <p className="text-[11px] font-semibold mt-1">{product.price}</p>
-              <Button size="sm" variant="outline" className="mt-1.5 rounded-lg text-[9px] h-6 px-2 w-full">Add to cart</Button>
-            </Card>
-          ))}
-          </div>
-        </div>
-      </section>
+              {/* Wishlist slider */}
+              <section className="mt-6">
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-base font-semibold">Wishlist</h2>
+                  <button className="text-sm text-[#0068b7] hover:underline">View more</button>
+                </div>
+                <div className="relative">
+                  <button onClick={() => scrollRow(wishlistRef, "left")} className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">‹</button>
+                  <button onClick={() => scrollRow(wishlistRef, "right")} className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">›</button>
+                  <div ref={wishlistRef} className="flex gap-3 overflow-x-auto md:overflow-x-hidden pb-2 scroll-smooth">
+                  {[
+                    { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+                    { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
+                    { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+                    { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" },
+                    { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010", price: "199.000 ₫" },
+                    { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502", price: "1.890.000 ₫" }
+                  ].map((product, i) => (
+                    <Card key={i} className="min-w-[120px] w-[120px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
+                      <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-md" />
+                      <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight">{product.name}</p>
+                      <p className="text-[11px] font-semibold mt-1">{product.price}</p>
+                      <Button size="sm" variant="outline" className="mt-1.5 rounded-lg text-[9px] h-6 px-2 w-full">Add to cart</Button>
+                    </Card>
+                  ))}
+                  </div>
+                </div>
+              </section>
 
       {/* Recently Viewed slider */}
       <section className="mt-6">
@@ -335,10 +345,109 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
           ))}
           </div>
         </div>
-      </section>
+              </section>
 
-      <div className="h-24" />
-    </main>
+              {/* Customer Service */}
+              <section className="mt-6">
+                <h2 className="text-base font-semibold mb-3">Customer Service</h2>
+                
+                <Card className="p-4">
+                  {/* Tabs */}
+                  <div className="flex border-b border-gray-200 mb-4 bg-blue-50 rounded-lg p-2">
+                    <button 
+                      onClick={() => setActiveTab('consultation')}
+                      className={`flex-1 pb-2 px-3 text-sm text-center border-b-2 ${
+                        activeTab === 'consultation' 
+                          ? 'border-blue-600 text-blue-600 font-semibold' 
+                          : 'border-transparent text-gray-500'
+                      }`}
+                    >
+                      1:1 Tư Vấn (0)
+                    </button>
+                    <div className="w-px h-8 bg-gray-300 mx-2"></div>
+                    <button 
+                      onClick={() => setActiveTab('inspection')}
+                      className={`flex-1 pb-2 px-3 text-sm text-center border-b-2 ${
+                        activeTab === 'inspection' 
+                          ? 'border-blue-600 text-blue-600 font-semibold' 
+                          : 'border-transparent text-gray-500'
+                      }`}
+                    >
+                      Tư vấn kiểm tra sản phẩm (0)
+                    </button>
+                  </div>
+
+                  {/* Operating Hours */}
+                  <div className="flex items-center gap-2 mb-4 p-3 bg-gray-50 rounded-lg">
+                    <Headphones className="w-5 h-5 text-gray-600" />
+                    <p className="text-sm text-gray-700">
+                      Chăm sóc khách hàng hoạt động từ 8:30 giờ đến 17:30 giờ các ngày trong tuần (nghỉ trưa từ 12 giờ trưa đến 13 giờ)
+                    </p>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="grid grid-cols-2 gap-3 mb-4">
+                    <Button className="flex items-center gap-2 bg-gray-100 text-gray-800 border border-gray-300 hover:bg-gray-200">
+                      <MessageCircle className="w-4 h-4" />
+                      TƯ VẤN TRỰC TIẾP
+                    </Button>
+                    <Button variant="outline" className="flex items-center gap-2">
+                      <UserCheck className="w-4 h-4" />
+                      1:1 Tư Vấn
+                    </Button>
+                  </div>
+
+                  {/* Duration Filters */}
+                  <div className="flex gap-2 mb-3">
+                    <button className="px-3 py-1 text-xs border border-gray-300 rounded-full text-gray-600 hover:border-blue-500 hover:text-blue-600">
+                      1 tháng
+                    </button>
+                    <button className="px-3 py-1 text-xs border-2 border-blue-500 rounded-full text-blue-600 font-medium">
+                      3 tháng
+                    </button>
+                    <button className="px-3 py-1 text-xs border border-gray-300 rounded-full text-gray-600 hover:border-blue-500 hover:text-blue-600">
+                      6 tháng
+                    </button>
+                    <button className="px-3 py-1 text-xs border border-gray-300 rounded-full text-gray-600 hover:border-blue-500 hover:text-blue-600">
+                      12 tháng
+                    </button>
+                  </div>
+
+                  {/* Checkbox Filter */}
+                  <div className="flex items-center gap-2 mb-4">
+                    <input type="checkbox" id="answered-only" className="w-4 h-4 text-blue-600 border-gray-300 rounded" />
+                    <label htmlFor="answered-only" className="text-sm text-gray-700">
+                      Chỉ xem các câu hỏi được trả lời
+                    </label>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="border-t border-gray-200 mb-6"></div>
+
+                  {/* Empty State */}
+                  <div className="text-center py-8">
+                    <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
+                      <AlertCircle className="w-8 h-8 text-gray-400" />
+                    </div>
+                    <p className="text-gray-600 text-sm">
+                      {activeTab === 'consultation' 
+                        ? 'Không có 1:1 câu hỏi tư vấn trong thời gian này'
+                        : 'Không có câu hỏi tư vấn kiểm tra sản phẩm trong thời gian này'
+                      }
+                    </p>
+                  </div>
+
+                  {/* Disclaimer */}
+                  <div className="mt-6 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      • Các câu trả lời được cung cấp tuần tự dựa trên việc nhận được, vì vậy vui lòng hiểu rằng có thể không thực hiện được các câu trả lời trong cùng ngày.
+                    </p>
+                  </div>
+                </Card>
+              </section>
+
+              <div className="h-24" />
+            </main>
   );
 };
 

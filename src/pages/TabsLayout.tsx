@@ -22,24 +22,25 @@ const TabsLayout = () => {
 
       {/* Main Content - No tabs needed */}
       <div className="max-w-2xl mx-auto">
-        <MyAccount
-          onGoToOrders={() => navigate('/orders')}
-          onGoToReviews={() => {
-            // Navigate to Reviews page directly
-            navigate('/reviews');
-          }}
-          onGoToReferral={() => navigate('/referral')}
-          onGoToCustomerService={() => {
-            // For now, just show an alert. You can create a Customer Service page later
-            alert('Customer Service feature coming soon!');
-          }}
-          onEditProfile={() => {
-            alert('Edit Profile feature coming soon!');
-          }}
-          onEditAddress={() => {
-            alert('Edit Address feature coming soon!');
-          }}
-        />
+                <MyAccount
+                  onGoToOrders={() => navigate('/orders')}
+                  onGoToReviews={() => {
+                    // Navigate to Reviews page directly
+                    navigate('/reviews');
+                  }}
+                  onGoToReferral={() => navigate('/referral')}
+                  onGoToCustomerService={() => navigate('/membership')}
+                  onEditProfile={() => {
+                    alert('Edit Profile feature coming soon!');
+                  }}
+                  onEditAddress={() => {
+                    alert('Edit Address feature coming soon!');
+                  }}
+                  onGoToPointHistory={() => navigate('/point-history')}
+                  onGoToRedemptionStore={() => {
+                    alert('Redemption Store feature coming soon!');
+                  }}
+                />
       </div>
 
       {/* Bottom Navigation */}
