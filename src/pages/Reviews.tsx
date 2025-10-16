@@ -1,4 +1,4 @@
-import { ArrowLeft, Menu, Coins, HelpCircle } from "lucide-react";
+import { ArrowLeft, Menu, Coins, HelpCircle, ShoppingBag, UserPlus, Star, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -67,11 +67,11 @@ const Reviews = () => {
   }) => {
     const daysLeft = calculateDaysLeft(product.deliveryDate);
     const isExpired = daysLeft === 0;
-    return <Card className="p-4 mb-4 rounded-xl">
+    return <Card className="p-4 mb-4 rounded-none">
         <div className="flex gap-3">
           {/* Product Image - Left aligned */}
           <div className="flex-shrink-0">
-            <img src={product.image} alt={product.name} className="w-20 h-20 object-cover rounded-lg" />
+            <img src={product.image} alt={product.name} className="w-20 h-20 object-cover rounded-none" />
           </div>
 
           {/* Product Info - Constrained to image width */}
@@ -107,9 +107,9 @@ const Reviews = () => {
 
             {/* Review Button - Aligned to the right and vertically centered */}
             {showReviewButton && <div className="flex justify-end items-center mt-5">
-                {isExpired ? <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-4 h-7 whitespace-nowrap min-w-[140px]">
+                {isExpired ? <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none text-[11px] font-medium px-4 h-7 whitespace-nowrap min-w-[140px]">
                     Write a Review
-                  </Button> : <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-[11px] font-medium px-3 h-7 whitespace-nowrap flex items-center gap-1 min-w-[140px]">
+                  </Button> : <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-none text-[11px] font-medium px-3 h-7 whitespace-nowrap flex items-center gap-1 min-w-[140px]">
                     <Coins className="w-3 h-3" />
                     Review to get {product.pointsReward}
                   </Button>}
@@ -124,12 +124,12 @@ const Reviews = () => {
         <div className="flex items-center justify-between max-w-2xl mx-auto">
           <button 
             onClick={() => navigate(-1)} 
-            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+            className="p-2 hover:bg-secondary rounded-none transition-colors"
           >
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
           <h1 className="text-lg font-bold text-foreground">Review</h1>
-          <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
+          <button className="p-2 hover:bg-secondary rounded-none transition-colors">
             <Menu className="w-5 h-5 text-foreground" />
           </button>
         </div>
@@ -169,23 +169,23 @@ const Reviews = () => {
       <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border px-4 py-3 shadow-lg">
         <div className="max-w-2xl mx-auto flex items-center justify-around">
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">Search</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">Cart</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">HOME</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">History</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-primary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-primary rounded-none mb-1"></div>
             <span className="text-xs text-primary font-medium">My</span>
           </div>
         </div>

@@ -11,6 +11,16 @@ const Membership = () => {
   const locknlockBlue = "#0068b7";
   const memberBarcode = "9900 1234 5678";
 
+  // Demo data for presentation
+  const demoData = {
+    user: {
+      name: "Nguyễn Văn A",
+      memberSince: "07/2023",
+      totalSpent: "5.250.000 VND",
+      currentPoints: "25.500 Points"
+    }
+  };
+
   const renderBarcode = (code: string, height: number, barWidth = 2) => {
     const normalized = code.replace(/\s+/g, "");
     const bits: number[] = [];
@@ -141,61 +151,61 @@ const Membership = () => {
         {/* Your Current Tier Heading */}
         <h2 className="text-lg font-semibold mb-4">Your Current Tier</h2>
         
-        {/* VIP / Points card - blue top band & white bottom like sample */}
-        <Card className="mb-6 p-0 overflow-hidden" style={{ borderColor: locknlockBlue }}>
-          {/* Top blue band */}
-          <div
-            className="px-4 py-3"
-            style={{
-              backgroundColor: locknlockBlue,
-              backgroundImage:
-                "radial-gradient(circle at 20% 30%, rgba(255,255,255,0.12) 2px, transparent 3px), radial-gradient(circle at 70% 50%, rgba(255,255,255,0.12) 2px, transparent 3px), radial-gradient(circle at 40% 80%, rgba(255,255,255,0.12) 2px, transparent 3px)",
-              backgroundSize: "120px 120px, 160px 160px, 140px 140px",
-              color: "#fff"
-            }}
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium tracking-wide">V.I.P</span>
-              <img src="/lnl.png" alt="LocknLock" className="h-4 opacity-90" />
-            </div>
-          </div>
-          {/* Bottom white content */}
-          <div className="p-3 bg-white">
-            <div className="grid grid-cols-2 gap-2">
-              <div className="p-2 rounded-lg border">
-                <p className="text-xs text-muted-foreground">Tổng giá trị mua sắm</p>
-                <p className="text-base font-semibold">3.540.000 VND</p>
+        {/* VIP Card - Dark blue design with golden crown */}
+        <Card className="mb-6 p-0 overflow-hidden shadow-lg mx-auto" style={{ backgroundColor: "#1e2e3c", borderColor: "#1e2e3c", maxWidth: "500px", minHeight: "200px" }}>
+          {/* Main dark blue content */}
+          <div className="p-4 text-white">
+            {/* Top section with crown and VIP text */}
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <Crown className="w-4 h-4 text-yellow-400" />
+                <span className="text-xl font-bold text-yellow-400">V.I.P</span>
               </div>
-              <div className="p-2 rounded-lg border">
-                <p className="text-xs text-muted-foreground">Số điểm hiện có</p>
-                <p className="text-base font-semibold">20.000 Points</p>
+              <span className="text-sm text-white/80">Member since {demoData.user.memberSince}</span>
+            </div>
+
+            {/* Data boxes */}
+            <div className="flex gap-3 mb-3">
+              <div className="flex-1 p-3 rounded-lg border" style={{ backgroundColor: "#1e2e3c", borderColor: "rgba(255, 255, 255, 0.3)" }}>
+                <p className="text-xs text-white/80 mb-1">Tổng giá trị mua sắm</p>
+                <p className="text-sm font-bold text-white">{demoData.user.totalSpent}</p>
+              </div>
+              <div className="flex-1 p-3 rounded-lg border" style={{ backgroundColor: "#1e2e3c", borderColor: "rgba(255, 255, 255, 0.3)" }}>
+                <p className="text-xs text-white/80 mb-1">Số điểm hiện có</p>
+                <p className="text-sm font-bold text-white">{demoData.user.currentPoints}</p>
               </div>
             </div>
-            <div className="mt-2">
-              <p className="text-[10px] text-center">Member since 07/2025</p>
-              <div className="mt-1 h-1.5 bg-secondary rounded-full overflow-hidden">
-                <div className="h-full" style={{ width: "35%", backgroundColor: locknlockBlue }} />
+
+            {/* Progress section */}
+            <div className="mb-4">
+              <p className="text-xs text-white mb-2">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
+              <div className="h-2 bg-gray-600 rounded-full overflow-hidden">
+                <div className="h-full rounded-full" style={{ width: "35%", backgroundColor: "#60a5fa" }} />
               </div>
-              <p className="text-[10px] mt-1">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
-              <Dialog>
-                <DialogTrigger asChild>
-                  <button className="mt-1 w-full flex flex-col items-center">
-                    <div className="bg-white rounded-md px-2 py-1.5 border w-full flex items-center justify-center">
-                      {renderBarcode(memberBarcode, 36)}
+            </div>
+
+            {/* Barcode section */}
+            <div className="p-3 rounded-lg" style={{ backgroundColor: "#f3f4f6" }}>
+              <div className="flex items-center justify-center">
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <button className="flex items-center justify-center w-full">
+                      <div className="bg-white rounded p-2 w-full">
+                        {renderBarcode(memberBarcode, 25, 1)}
+                      </div>
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-sm w-[90vw]">
+                    <div className="text-center">
+                      <p className="text-sm font-medium mb-3">Member Barcode</p>
+                      <div className="bg-white rounded-md p-4 border inline-block w-full max-w-[320px] mx-auto overflow-hidden">
+                        {renderBarcode(memberBarcode, 160, 3)}
+                      </div>
+                      <p className="mt-2 text-xs tracking-widest">{memberBarcode}</p>
                     </div>
-                    <span className="mt-1 text-[10px] tracking-widest">{memberBarcode}</span>
-                  </button>
-                </DialogTrigger>
-                <DialogContent className="max-w-sm w-[90vw]">
-                  <div className="text-center">
-                    <p className="text-sm font-medium mb-3">Member Barcode</p>
-                    <div className="bg-white rounded-md p-4 border inline-block w-full max-w-[320px] mx-auto overflow-hidden">
-                      {renderBarcode(memberBarcode, 160, 3)}
-                    </div>
-                    <p className="mt-2 text-xs tracking-widest">{memberBarcode}</p>
-                  </div>
-                </DialogContent>
-              </Dialog>
+                  </DialogContent>
+                </Dialog>
+              </div>
             </div>
           </div>
         </Card>
@@ -344,3 +354,4 @@ const Membership = () => {
 };
 
 export default Membership;
+

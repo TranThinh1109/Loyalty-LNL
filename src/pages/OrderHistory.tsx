@@ -170,7 +170,7 @@ const OrderCard = ({ order }: { order: Order }) => {
       <div className="mt-4 space-y-4">
         {order.items.map((item, idx) => (
           <div key={item.id} className={`flex gap-3 ${idx > 0 ? 'pt-4 border-t border-border' : ''}`}>
-            <img src={item.image} alt={item.name} className="w-16 h-16 md:w-20 md:h-20 object-cover rounded-lg flex-shrink-0" />
+            <img src={item.image} alt={item.name} className="w-16 h-16 md:w-20 md:h-20 object-cover rounded-none flex-shrink-0" />
             <div className="flex-1">
               <p className="text-sm font-medium leading-tight md:line-clamp-2">{item.name}</p>
               <p className="text-[11px] text-muted-foreground mt-1">{item.variant}</p>
@@ -192,8 +192,8 @@ const OrderCard = ({ order }: { order: Order }) => {
                   return (
                     <div className="flex items-center justify-between mt-2">
                       <div className="flex gap-2">
-                        <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs min-w-[120px]">Return Request</Button>
-                        <Button variant="outline" size="sm" className="h-8 rounded-lg text-xs min-w-[120px]">Exchange Request</Button>
+                        <Button variant="outline" size="sm" className="h-8 rounded-none text-xs min-w-[120px]">Return Request</Button>
+                        <Button variant="outline" size="sm" className="h-8 rounded-none text-xs min-w-[120px]">Exchange Request</Button>
                       </div>
                     </div>
                   );
@@ -252,8 +252,8 @@ const OrderCard = ({ order }: { order: Order }) => {
       {/* Hide for any returned orders (partial or full) */}
       {!isOffline && order.status !== "Returned" && order.returnType !== "partial_online" && order.returnType !== "cancelled_online" && (
         <div className="grid grid-cols-2 gap-3 mt-4">
-          <Button variant="outline" className="rounded-lg text-xs h-9">Write a Review</Button>
-          <Button className="rounded-lg text-xs h-9">Shipment Tracking</Button>
+          <Button variant="outline" className="rounded-none text-xs h-9">Write a Review</Button>
+          <Button className="rounded-none text-xs h-9">Shipment Tracking</Button>
         </div>
       )}
 
@@ -365,12 +365,12 @@ const OrderHistory = () => {
         <div className="flex items-center justify-between max-w-2xl mx-auto">
           <button 
             onClick={() => navigate(-1)} 
-            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+            className="p-2 hover:bg-secondary rounded-none transition-colors"
           >
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
           <h1 className="text-lg font-bold text-foreground">ORDER HISTORY</h1>
-          <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
+          <button className="p-2 hover:bg-secondary rounded-none transition-colors">
             <Menu className="w-5 h-5 text-foreground" />
           </button>
         </div>
@@ -384,12 +384,12 @@ const OrderHistory = () => {
               placeholder="Please enter a keyword"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 h-10 rounded-lg border border-black font-medium"
+              className="pl-9 h-10 rounded-none border border-black font-medium"
             />
           </div>
           <Dialog open={isFilterOpen} onOpenChange={(open) => { setIsFilterOpen(open); if (open) initTempFromApplied(); }}>
             <DialogTrigger asChild>
-              <Button variant="outline" size="icon" className="h-10 w-10 rounded-lg border border-black"><Filter className="w-4 h-4" /></Button>
+              <Button variant="outline" size="icon" className="h-10 w-10 rounded-none border border-black"><Filter className="w-4 h-4" /></Button>
             </DialogTrigger>
             <DialogContent className="max-w-md">
               <DialogHeader>
@@ -481,8 +481,8 @@ const OrderHistory = () => {
                   </div>
                 </div>
                 <div className="flex items-center justify-end gap-2 pt-2">
-                  <Button variant="outline" onClick={() => { setTmpStatuses([]); setTmpChannels([]); setTmpStartDate(""); setTmpEndDate(""); }} className="rounded-lg h-11 px-6">Reset</Button>
-                  <Button onClick={applyTempToApplied} disabled={tmpEndAfterToday || tmpStartAfterEnd} className="rounded-lg h-11 px-6">Apply</Button>
+                  <Button variant="outline" onClick={() => { setTmpStatuses([]); setTmpChannels([]); setTmpStartDate(""); setTmpEndDate(""); }} className="rounded-none h-11 px-6">Reset</Button>
+                  <Button onClick={applyTempToApplied} disabled={tmpEndAfterToday || tmpStartAfterEnd} className="rounded-none h-11 px-6">Apply</Button>
                 </div>
               </div>
             </DialogContent>
@@ -522,23 +522,23 @@ const OrderHistory = () => {
       <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border px-4 py-3 shadow-lg">
         <div className="max-w-2xl mx-auto flex items-center justify-around">
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">Search</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">Cart</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">HOME</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-secondary rounded-none mb-1"></div>
             <span className="text-xs text-muted-foreground">History</span>
           </div>
           <div className="text-center">
-            <div className="w-10 h-10 mx-auto bg-primary rounded-lg mb-1"></div>
+            <div className="w-10 h-10 mx-auto bg-primary rounded-none mb-1"></div>
             <span className="text-xs text-primary font-medium">My</span>
           </div>
         </div>
