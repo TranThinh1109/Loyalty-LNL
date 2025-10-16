@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle } from "lucide-react";
+import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle, UserCircle, Home } from "lucide-react";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
 import product2 from "@/assets/product2.jpg";
@@ -70,11 +70,16 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
             <AvatarImage src="/avatar.jpg" alt="User avatar" />
             <AvatarFallback className="text-sm">LB</AvatarFallback>
           </Avatar>
-          <div className="flex-1 min-w-0">
-            <p className="text-base font-bold">LE BAO TRUNG</p>
-            <button className="text-[11px] underline" style={{ color: locknlockBlue }}>Edit profile</button>
-          </div>
-          <Bell className="w-5 h-5" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-base font-bold">LE BAO TRUNG</p>
+                    <button className="text-[11px] underline" style={{ color: locknlockBlue }}>Edit profile</button>
+                  </div>
+                  <div className="relative">
+                    <Bell className="w-6 h-6" />
+                    <div className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
+                      <span className="text-[10px] text-white font-bold">3</span>
+                    </div>
+                  </div>
         </div>
 
         {/* Message banner */}
@@ -184,17 +189,17 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                       </div>
                       <span className="text-[10px] text-center">Referral</span>
                     </button>
-                    <div className="flex flex-col items-center gap-2">
+                    <button onClick={onEditProfile} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                        <Bell className="w-5 h-5" style={{ color: locknlockBlue }} />
+                        <UserCircle className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Notifications</span>
-                    </div>
+                      <span className="text-[10px] text-center">Your Profile</span>
+                    </button>
                     <button onClick={onEditAddress} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                        <MapPin className="w-5 h-5" style={{ color: locknlockBlue }} />
+                        <Home className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Edit Address</span>
+                      <span className="text-[10px] text-center">Your Address</span>
                     </button>
                   </div>
 
@@ -249,17 +254,17 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                         </div>
                         <span className="text-xs text-center">Referral</span>
                       </button>
-                      <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                      <button onClick={onEditProfile} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                          <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
+                          <UserCircle className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Notifications</span>
-                      </div>
+                        <span className="text-xs text-center">Your Profile</span>
+                      </button>
                       <button onClick={onEditAddress} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                          <MapPin className="w-6 h-6" style={{ color: locknlockBlue }} />
+                          <Home className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Edit Address</span>
+                        <span className="text-xs text-center">Your Address</span>
                       </button>
                     </div>
           </div>
