@@ -285,25 +285,25 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <CreditCard className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Membership</span>
+                        <span className="text-sm text-center">Membership</span>
                       </button>
                       <button onClick={onGoToReferral} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <Users className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Referral</span>
+                        <span className="text-sm text-center">Referral</span>
                       </button>
                       <button onClick={onEditProfile} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <UserCircle className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Your Profile</span>
+                        <span className="text-sm text-center">Your Profile</span>
                       </button>
                       <button onClick={onEditAddress} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <Home className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Your Address</span>
+                        <span className="text-sm text-center">Your Address</span>
                       </button>
                     </div>
           </div>
