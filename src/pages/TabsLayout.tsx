@@ -1,23 +1,9 @@
 import { ArrowLeft, Menu } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import ReferralBanner from "@/components/ReferralBanner";
-import CopyableField from "@/components/CopyableField";
-import ReferralProgress from "@/components/ReferralProgress";
-import InvitationHistory from "@/components/InvitationHistory";
-import OrderHistory from "./OrderHistory";
 import MyAccount from "./MyAccount";
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const TabsLayout = () => {
-  const [activeTab, setActiveTab] = useState("account");
   const navigate = useNavigate();
-  const referralCode = "LNL - 4PNO0";
-  const phoneNumber = "012345490349";
-  const referralLink = `https://www.locknlock.vn/vi-vn/account-register?ref=LNL-4PNO0`;
-  
-  const totalInvited = 12;
-  const successfulPurchases = 3;
 
   return (
     <div className="min-h-screen bg-background">
@@ -34,43 +20,26 @@ const TabsLayout = () => {
         </div>
       </header>
 
-      {/* Tabs Navigation */}
-      <div className="sticky top-[57px] z-40 bg-background border-b border-border">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="max-w-2xl mx-auto">
-          <TabsList className="w-full grid grid-cols-2 rounded-none bg-transparent h-12">
-            <TabsTrigger 
-              value="account"
-              className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
-            >
-              My Account
-            </TabsTrigger>
-            <TabsTrigger 
-              value="orders"
-              className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
-            >
-              Order History
-            </TabsTrigger>
-          </TabsList>
-
-          {/* My Account */}
-          <TabsContent value="account" className="mt-0">
-            <MyAccount
-              onGoToOrders={() => setActiveTab("orders")}
-              onGoToReviews={() => {
-                // Navigate to Reviews page directly
-                navigate('/reviews');
-              }}
-              onGoToReferral={() => navigate('/referral')}
-            />
-          </TabsContent>
-
-
-
-          {/* Order History Tab Content */}
-          <TabsContent value="orders" className="mt-0">
-            <OrderHistory />
-          </TabsContent>
-        </Tabs>
+      {/* Main Content - No tabs needed */}
+      <div className="max-w-2xl mx-auto">
+        <MyAccount
+          onGoToOrders={() => navigate('/orders')}
+          onGoToReviews={() => {
+            // Navigate to Reviews page directly
+            navigate('/reviews');
+          }}
+          onGoToReferral={() => navigate('/referral')}
+          onGoToCustomerService={() => {
+            // For now, just show an alert. You can create a Customer Service page later
+            alert('Customer Service feature coming soon!');
+          }}
+          onEditProfile={() => {
+            alert('Edit Profile feature coming soon!');
+          }}
+          onEditAddress={() => {
+            alert('Edit Address feature coming soon!');
+          }}
+        />
       </div>
 
       {/* Bottom Navigation */}

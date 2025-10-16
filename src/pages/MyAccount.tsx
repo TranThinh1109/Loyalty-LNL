@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Bell, Gift, ShoppingBag, TicketPercent, Users } from "lucide-react";
+import { Bell, Gift, ShoppingBag, TicketPercent, Users, Headphones, User, MapPin } from "lucide-react";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
 import product2 from "@/assets/product2.jpg";
@@ -12,9 +12,12 @@ type MyAccountProps = {
   onGoToOrders?: () => void;
   onGoToReviews?: () => void;
   onGoToReferral?: () => void;
+  onGoToCustomerService?: () => void;
+  onEditProfile?: () => void;
+  onEditAddress?: () => void;
 };
 
-const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral }: MyAccountProps) => {
+const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomerService, onEditProfile, onEditAddress }: MyAccountProps) => {
   const locknlockBlue = "#0068b7"; // primary accent
   const memberBarcode = "9900 1234 5678";
 
@@ -135,39 +138,57 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral }: MyAccountPro
           </div>
         </Card>
 
-        {/* Quick actions - Mobile: 2 rows, Desktop: slider */}
+        {/* Quick actions - Mobile: 2 rows (4+4), Desktop: slider */}
         <div className="mt-4">
-          {/* Mobile: Grid layout */}
-          <div className="md:hidden grid grid-cols-4 gap-4">
+          {/* Mobile: Grid layout - 2 rows, 4 items each */}
+          <div className="md:hidden grid grid-cols-4 gap-3">
             <button onClick={onGoToOrders} className="flex flex-col items-center gap-2">
-              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <ShoppingBag className="w-5 h-5" style={{ color: locknlockBlue }} />
               </div>
-              <span className="text-xs">My Order</span>
+              <span className="text-[10px] text-center">My Order</span>
             </button>
             <div className="flex flex-col items-center gap-2">
-              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <Gift className="w-5 h-5" style={{ color: locknlockBlue }} />
               </div>
-              <span className="text-xs">Loyalty Program</span>
+              <span className="text-[10px] text-center">Loyalty Program</span>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <TicketPercent className="w-5 h-5" style={{ color: locknlockBlue }} />
               </div>
-              <span className="text-xs">My voucher</span>
+              <span className="text-[10px] text-center">My voucher</span>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <Bell className="w-5 h-5" style={{ color: locknlockBlue }} />
               </div>
-              <span className="text-xs">Thông báo</span>
+              <span className="text-[10px] text-center">Thông báo</span>
             </div>
             <button onClick={onGoToReferral} className="flex flex-col items-center gap-2">
-              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-                <Users className="w-6 h-6" style={{ color: locknlockBlue }} />
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <Users className="w-5 h-5" style={{ color: locknlockBlue }} />
               </div>
-              <span className="text-xs">Referral</span>
+              <span className="text-[10px] text-center">Referral</span>
+            </button>
+            <button onClick={onGoToCustomerService} className="flex flex-col items-center gap-2">
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <Headphones className="w-5 h-5" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-[10px] text-center">Customer Service</span>
+            </button>
+            <button onClick={onEditProfile} className="flex flex-col items-center gap-2">
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <User className="w-5 h-5" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-[10px] text-center">Edit Profile</span>
+            </button>
+            <button onClick={onEditAddress} className="flex flex-col items-center gap-2">
+              <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <MapPin className="w-5 h-5" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-[10px] text-center">Edit Address</span>
             </button>
           </div>
 
@@ -190,31 +211,49 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral }: MyAccountPro
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                   <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
                 </div>
-                <span className="text-xs">My Order</span>
+                <span className="text-xs text-center">My Order</span>
               </button>
               <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                   <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
                 </div>
-                <span className="text-xs">Loyalty Program</span>
+                <span className="text-xs text-center">Loyalty Program</span>
               </div>
               <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                   <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
                 </div>
-                <span className="text-xs">My voucher</span>
+                <span className="text-xs text-center">My voucher</span>
               </div>
               <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                   <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
                 </div>
-                <span className="text-xs">Thông báo</span>
+                <span className="text-xs text-center">Thông báo</span>
               </div>
               <button onClick={onGoToReferral} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                   <Users className="w-6 h-6" style={{ color: locknlockBlue }} />
                 </div>
-                <span className="text-xs">Referral</span>
+                <span className="text-xs text-center">Referral</span>
+              </button>
+              <button onClick={onGoToCustomerService} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <Headphones className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs text-center">Customer Service</span>
+              </button>
+              <button onClick={onEditProfile} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <User className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs text-center">Edit Profile</span>
+              </button>
+              <button onClick={onEditAddress} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <MapPin className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs text-center">Edit Address</span>
               </button>
             </div>
           </div>
@@ -298,33 +337,6 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral }: MyAccountPro
         </div>
       </section>
 
-      {/* Customer Service */}
-      <section className="mt-6">
-        <h2 className="text-base font-semibold mb-3">Customer Service</h2>
-        <Card className="p-3">
-          <div className="flex gap-4 border-b pb-2">
-            <button className="text-sm font-semibold border-b-2 border-foreground">1:1 Inquiry (0)</button>
-            <button className="text-sm text-muted-foreground">Check Product Inquiry (0)</button>
-          </div>
-          <p className="text-sm mt-3 text-muted-foreground">Customer service operates on weekdays from 8:30 AM to 5:30 PM (lunch break from 12 to 1 PM)</p>
-          <div className="grid grid-cols-2 gap-3 mt-3">
-            <Button variant="outline" className="rounded-lg">LIVE CHAT</Button>
-            <Button variant="outline" className="rounded-lg">1:1 Inquiry</Button>
-          </div>
-          <div className="flex gap-2 mt-3 text-sm">
-            {['1 month','3 months','6 months','12 months'].map((t,idx)=> (
-              <span key={t} className={`px-3 py-1 rounded-full border ${idx===1? 'bg-secondary' : ''}`}>{t}</span>
-            ))}
-          </div>
-          <label className="flex items-center gap-2 text-sm mt-3">
-            <input type="checkbox" /> View Only Responded Inquiries
-          </label>
-          <div className="border-t mt-4 pt-10 pb-8 text-center text-sm text-muted-foreground">
-            <div className="w-10 h-10 mx-auto rounded-full border flex items-center justify-center mb-3">!</div>
-            NO 1:1 Inquiry records during this period
-          </div>
-        </Card>
-      </section>
       <div className="h-24" />
     </main>
   );
