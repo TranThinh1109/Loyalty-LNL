@@ -577,13 +577,17 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                     { img: "/product8", name: "Bộ dao kéo LocknLock không gỉ", price: "349.000 ₫" },
                     { img: "/product6.jpg", name: "Nồi áp suất LocknLock an toàn", price: "1.199.000 ₫" },
                     { img: "/product7.jpg", name: "Máy ép trái cây LocknLock tốc độ cao", price: "799.000 ₫" },
-                    { img: "/product8", name: "Bộ thớt LocknLock chống vi khuẩn", price: "199.000 ₫" }
+                    { img: "/product8", name: "Bộ thớt LocknLock chống vi khuẩn", price: "199.000 ₫" },
+                    { img: "/product1.jpg", name: "Bộ nồi LocknLock chống dính cao cấp", price: "899.000 ₫" },
+                    { img: "/product2.jpg", name: "Máy xay sinh tố LocknLock đa năng", price: "699.000 ₫" },
+                    { img: "/product3.jpg", name: "Bộ dao kéo LocknLock không gỉ", price: "349.000 ₫" },
+                    { img: "/product4.jpg", name: "Nồi áp suất LocknLock an toàn", price: "1.199.000 ₫" },
+                    { img: "/product5", name: "Máy ép trái cây LocknLock tốc độ cao", price: "799.000 ₫" }
                   ].map((product, i) => (
-                    <Card key={i} className="p-2 rounded-none flex flex-col h-full">
-                      <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-none" />
-                      <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight flex-1">{product.name}</p>
+                    <Card key={i} className="p-2 rounded-none">
+                      <img src={product.img} alt={product.name} className="w-full h-36 object-cover rounded-none" />
+                      <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight">{product.name}</p>
                       <p className="text-[11px] font-semibold mt-1">{product.price}</p>
-                      <Button size="sm" variant="outline" className="mt-1.5 rounded-none text-[9px] h-6 px-2 w-full">Add to cart</Button>
                     </Card>
                   ))}
                 </div>
