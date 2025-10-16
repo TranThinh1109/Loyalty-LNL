@@ -56,7 +56,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews }: MyAccountProps) => {
   return (
     <main className="max-w-2xl mx-auto px-4 py-6 pb-60">
       {/* Header Card with Avatar and name */}
-      <Card className="p-4 border border-black rounded-xl">
+      <Card className="p-4 rounded-xl">
         <div className="flex items-center gap-3">
           <Avatar className="w-16 h-16 border">
             <AvatarImage src="/avatar.jpg" alt="User avatar" />
@@ -75,10 +75,10 @@ const MyAccount = ({ onGoToOrders, onGoToReviews }: MyAccountProps) => {
         </div>
 
         {/* VIP / Points card - blue top band & white bottom like sample */}
-        <Card className="mt-3 p-0 overflow-hidden" style={{ borderColor: "#d1b87c" }}>
+        <Card className="mt-3 p-0 overflow-hidden" style={{ borderColor: locknlockBlue }}>
           {/* Top blue band */}
           <div
-            className="px-4 py-4"
+            className="px-4 py-3"
             style={{
               backgroundColor: locknlockBlue,
               backgroundImage:
@@ -93,30 +93,30 @@ const MyAccount = ({ onGoToOrders, onGoToReviews }: MyAccountProps) => {
             </div>
           </div>
           {/* Bottom white content */}
-          <div className="p-4 bg-white">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="p-3 rounded-lg border">
+          <div className="p-3 bg-white">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="p-2 rounded-lg border">
                 <p className="text-xs text-muted-foreground">Tổng giá trị mua sắm</p>
-                <p className="text-lg font-semibold">3.540.000 VND</p>
+                <p className="text-base font-semibold">3.540.000 VND</p>
               </div>
-              <div className="p-3 rounded-lg border">
+              <div className="p-2 rounded-lg border">
                 <p className="text-xs text-muted-foreground">Số điểm hiện có</p>
-                <p className="text-lg font-semibold">20.000 Points</p>
+                <p className="text-base font-semibold">20.000 Points</p>
               </div>
             </div>
-            <div className="mt-3">
-              <p className="text-[11px] text-center">Member since 07/2025</p>
-              <div className="mt-2 h-2 bg-secondary rounded-full overflow-hidden">
+            <div className="mt-2">
+              <p className="text-[10px] text-center">Member since 07/2025</p>
+              <div className="mt-1 h-1.5 bg-secondary rounded-full overflow-hidden">
                 <div className="h-full" style={{ width: "35%", backgroundColor: locknlockBlue }} />
               </div>
-              <p className="text-[11px] mt-2">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
+              <p className="text-[10px] mt-1">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
               <Dialog>
                 <DialogTrigger asChild>
-                  <button className="mt-2 w-full flex flex-col items-center">
-                    <div className="bg-white rounded-md px-3 py-2 border w-full flex items-center justify-center">
-                      {renderBarcode(memberBarcode, 46)}
+                  <button className="mt-1 w-full flex flex-col items-center">
+                    <div className="bg-white rounded-md px-2 py-1.5 border w-full flex items-center justify-center">
+                      {renderBarcode(memberBarcode, 36)}
                     </div>
-                    <span className="mt-1 text-[11px] tracking-widest">{memberBarcode}</span>
+                    <span className="mt-1 text-[10px] tracking-widest">{memberBarcode}</span>
                   </button>
                 </DialogTrigger>
                 <DialogContent className="max-w-sm w-[90vw]">

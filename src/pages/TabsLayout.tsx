@@ -7,8 +7,10 @@ import InvitationHistory from "@/components/InvitationHistory";
 import Reviews from "./Reviews";
 import OrderHistory from "./OrderHistory";
 import MyAccount from "./MyAccount";
+import { useState } from "react";
 
 const TabsLayout = () => {
+  const [activeTab, setActiveTab] = useState("account");
   const referralCode = "LNL - 4PNO0";
   const phoneNumber = "012345490349";
   const referralLink = `https://www.locknlock.vn/vi-vn/account-register?ref=LNL-4PNO0`;
@@ -33,7 +35,7 @@ const TabsLayout = () => {
 
       {/* Tabs Navigation */}
       <div className="sticky top-[57px] z-40 bg-background border-b border-border">
-        <Tabs defaultValue="account" className="max-w-2xl mx-auto">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="max-w-2xl mx-auto">
           <TabsList className="w-full grid grid-cols-4 rounded-none bg-transparent h-12">
             <TabsTrigger 
               value="account"
@@ -64,8 +66,8 @@ const TabsLayout = () => {
           {/* My Account */}
           <TabsContent value="account" className="mt-0">
             <MyAccount
-              onGoToOrders={() => document.querySelector('[data-value="orders"]')?.dispatchEvent(new Event('click', { bubbles: true }))}
-              onGoToReviews={() => document.querySelector('[data-value="reviews"]')?.dispatchEvent(new Event('click', { bubbles: true }))}
+              onGoToOrders={() => setActiveTab("orders")}
+              onGoToReviews={() => setActiveTab("reviews")}
             />
           </TabsContent>
 
