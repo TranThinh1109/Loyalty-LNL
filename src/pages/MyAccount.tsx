@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle, UserCircle, Home } from "lucide-react";
+import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle, UserCircle, Home, Coins } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
@@ -286,16 +286,24 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
         <div className="relative">
           <button onClick={() => scrollRow(reviewsRef, "left")} className="hidden md:flex absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">‹</button>
           <button onClick={() => scrollRow(reviewsRef, "right")} className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow">›</button>
-          <div ref={reviewsRef} className="flex gap-3 overflow-x-auto md:overflow-x-hidden pb-2 scroll-smooth">
-          {[
-            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
-            { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502" },
-            { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" }
-          ].map((product, i) => (
+                  <div ref={reviewsRef} className="flex gap-3 overflow-x-auto md:overflow-x-hidden pb-2 scroll-smooth">
+                  {[
+                    { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
+                    { img: product2, name: "Máy sấy tóc Jenniferoom công suất 1450W, động cơ BLDC, công nghệ ion âm - 2 Màu - JRG-HD1502" },
+                    { img: product1, name: "Khăn Tắm LocknLock Kích Thước 70x140cm, nhiều màu - ETM010" },
+                    { img: product2, name: "Bình nước LocknLock 2.1L, 2 Màu (Xanh Dương, Xanh Lá) - P-00052" },
+                    { img: product1, name: "Hộp Đựng Thực Phẩm Interlock, 1300ml, 107x185mm - LocknLock - INL402W" },
+                    { img: product2, name: "Hộp Thủy Tinh LocknLock Rose Glass 320ml Màu Anh Đào - LLG246" }
+                  ].map((product, i) => (
             <Card key={i} className="min-w-[120px] w-[120px] md:min-w-0 md:basis-1/3 p-2 flex-shrink-0">
               <img src={product.img} alt={product.name} className="w-full h-20 object-cover rounded-md" />
               <p className="mt-1.5 text-[11px] font-medium line-clamp-2 leading-tight">{product.name}</p>
-              <Button size="sm" className="mt-1.5 rounded-lg text-[9px] h-6 px-2 w-full">Review</Button>
+              <Button size="sm" className="mt-1.5 rounded-lg text-[9px] h-6 px-2 w-full flex items-center gap-1">
+                <span>Review to get 200</span>
+                <div className="w-3 h-3 bg-yellow-400 rounded-full flex items-center justify-center">
+                  <span className="text-[8px] font-bold text-white">P</span>
+                </div>
+              </Button>
             </Card>
           ))}
           </div>
