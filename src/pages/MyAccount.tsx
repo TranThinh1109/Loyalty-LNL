@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle, UserCircle, Home, Coins, ChevronDown, ChevronUp, HelpCircle, FileText, Truck, Shield, MessageSquare, Crown, UserPlus, ArrowRight } from "lucide-react";
+import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle, UserCircle, Home, Coins, ChevronDown, ChevronUp, HelpCircle, FileText, Truck, Shield, MessageSquare, Crown, UserPlus, ArrowRight, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
@@ -310,8 +310,75 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
       </Card>
 
       {/* Secondary shortcuts */}
-              {/* Reviews Grid */}
-              <section className="mt-6">
+      {/* Loyalty Program Section */}
+      <section className="mt-6">
+        {/* Header with Point Icon */}
+        <div className="text-center mb-6">
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <img src="/Point.png" alt="Lock Points" className="w-8 h-8" />
+            <h2 className="text-2xl font-bold text-gray-900">How to earn Lock points</h2>
+          </div>
+          <p className="text-gray-600 text-sm">Discover the many ways to earn rewards with LocknLock</p>
+        </div>
+
+        {/* Three Ways to Earn Points */}
+        <div className="space-y-4">
+          {/* 1. Purchase an Order */}
+          <Card className="p-6 border-0 shadow-lg bg-gradient-to-r from-blue-50 to-indigo-50 hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <ShoppingBag className="w-6 h-6 text-blue-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Purchase an order</h3>
+                <p className="text-gray-600 text-sm mb-2">Earn points with every purchase you make</p>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full font-medium">1 point per 1,000 VND</span>
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          {/* 2. Invite a Friend */}
+          <Card className="p-6 border-0 shadow-lg bg-gradient-to-r from-green-50 to-emerald-50 hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <UserPlus className="w-6 h-6 text-green-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Invite friends to join LocknLock</h3>
+                <p className="text-gray-600 text-sm mb-2">Share the LocknLock experience and earn bonus points</p>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-medium">5000 points per referral</span>
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </div>
+              </div>
+            </div>
+          </Card>
+
+          {/* 3. Review Products */}
+          <Card className="p-6 border-0 shadow-lg bg-gradient-to-r from-yellow-50 to-amber-50 hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <Star className="w-6 h-6 text-yellow-600" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-semibold text-gray-900 mb-1">Review your purchased products</h3>
+                <p className="text-gray-600 text-sm mb-2">Share your experience and help other customers</p>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full font-medium">200 points per review</span>
+                  <ArrowRight className="w-4 h-4 text-gray-400" />
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+      </section>
+
+      {/* Reviews Grid */}
+      <section className="mt-6">
                 <div className="flex items-center justify-between mb-3">
                   <h2 className="text-base font-semibold">Reviews</h2>
                   <button onClick={onGoToReviews} className="text-sm text-[#0068b7] hover:underline">View more</button>
