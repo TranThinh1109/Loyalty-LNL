@@ -7,6 +7,7 @@ import productImage from "@/assets/product-bottles.jpg";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useMemo, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 type OrderItem = {
   id: string;
@@ -273,6 +274,7 @@ const OrderCard = ({ order }: { order: Order }) => {
 };
 
 const OrderHistory = () => {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedStatuses, setSelectedStatuses] = useState<string[]>([]);
@@ -361,7 +363,10 @@ const OrderHistory = () => {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 bg-card border-b border-border px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between max-w-2xl mx-auto">
-          <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
+          <button 
+            onClick={() => navigate(-1)} 
+            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+          >
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
           <h1 className="text-lg font-bold text-foreground">ORDER HISTORY</h1>

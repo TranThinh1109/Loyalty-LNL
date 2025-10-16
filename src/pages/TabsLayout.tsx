@@ -4,13 +4,14 @@ import ReferralBanner from "@/components/ReferralBanner";
 import CopyableField from "@/components/CopyableField";
 import ReferralProgress from "@/components/ReferralProgress";
 import InvitationHistory from "@/components/InvitationHistory";
-import Reviews from "./Reviews";
 import OrderHistory from "./OrderHistory";
 import MyAccount from "./MyAccount";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const TabsLayout = () => {
   const [activeTab, setActiveTab] = useState("account");
+  const navigate = useNavigate();
   const referralCode = "LNL - 4PNO0";
   const phoneNumber = "012345490349";
   const referralLink = `https://www.locknlock.vn/vi-vn/account-register?ref=LNL-4PNO0`;
@@ -36,24 +37,12 @@ const TabsLayout = () => {
       {/* Tabs Navigation */}
       <div className="sticky top-[57px] z-40 bg-background border-b border-border">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="max-w-2xl mx-auto">
-          <TabsList className="w-full grid grid-cols-4 rounded-none bg-transparent h-12">
+          <TabsList className="w-full grid grid-cols-2 rounded-none bg-transparent h-12">
             <TabsTrigger 
               value="account"
               className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
             >
               My Account
-            </TabsTrigger>
-            <TabsTrigger 
-              value="referral"
-              className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
-            >
-              Referral
-            </TabsTrigger>
-            <TabsTrigger 
-              value="reviews"
-              className="rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary"
-            >
-              Reviews
             </TabsTrigger>
             <TabsTrigger 
               value="orders"
@@ -67,45 +56,15 @@ const TabsLayout = () => {
           <TabsContent value="account" className="mt-0">
             <MyAccount
               onGoToOrders={() => setActiveTab("orders")}
-              onGoToReviews={() => setActiveTab("reviews")}
+              onGoToReviews={() => {
+                // Navigate to Reviews page directly
+                navigate('/reviews');
+              }}
+              onGoToReferral={() => navigate('/referral')}
             />
           </TabsContent>
 
-          {/* Referral Tab Content */}
-          <TabsContent value="referral" className="mt-0">
-            <main className="max-w-2xl mx-auto px-4 py-6 pb-24">
-              <ReferralBanner />
 
-              <div className="mb-6">
-                <CopyableField 
-                  label="Your Referral Code" 
-                  value={referralCode}
-                />
-                
-                <CopyableField 
-                  label="Your Phone Number" 
-                  value={phoneNumber}
-                />
-                
-                <CopyableField 
-                  label="Your Referral Link" 
-                  value={referralLink}
-                />
-              </div>
-
-              <ReferralProgress 
-                totalInvited={totalInvited}
-                successfulPurchases={successfulPurchases}
-              />
-
-              <InvitationHistory />
-            </main>
-          </TabsContent>
-
-          {/* Reviews Tab Content */}
-          <TabsContent value="reviews" className="mt-0">
-            <Reviews />
-          </TabsContent>
 
           {/* Order History Tab Content */}
           <TabsContent value="orders" className="mt-0">

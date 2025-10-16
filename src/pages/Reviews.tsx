@@ -1,4 +1,5 @@
 import { ArrowLeft, Menu, Coins, HelpCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -13,6 +14,7 @@ interface Product {
   pointsReward: number;
 }
 const Reviews = () => {
+  const navigate = useNavigate();
   // Mock data - in real app this would come from API
   const productsToReview: Product[] = [{
     id: "1",
@@ -120,7 +122,10 @@ const Reviews = () => {
       {/* Header */}
       <header className="sticky top-0 z-50 bg-card border-b border-border px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between max-w-2xl mx-auto">
-          <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
+          <button 
+            onClick={() => navigate(-1)} 
+            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+          >
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
           <h1 className="text-lg font-bold text-foreground">Review</h1>

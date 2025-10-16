@@ -1,10 +1,12 @@
 import { ArrowLeft, Menu } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import ReferralBanner from "@/components/ReferralBanner";
 import CopyableField from "@/components/CopyableField";
 import ReferralProgress from "@/components/ReferralProgress";
 import InvitationHistory from "@/components/InvitationHistory";
 
 const Index = () => {
+  const navigate = useNavigate();
   const referralCode = "LNL - 4PNO0";
   const phoneNumber = "012345490349";
   const referralLink = `https://www.locknlock.vn/vi-vn/account-register?ref=LNL-4PNO0`;
@@ -18,7 +20,10 @@ const Index = () => {
       {/* Header */}
       <header className="sticky top-0 z-50 bg-card border-b border-border px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between max-w-2xl mx-auto">
-          <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
+          <button 
+            onClick={() => navigate(-1)} 
+            className="p-2 hover:bg-secondary rounded-lg transition-colors"
+          >
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
           <h1 className="text-lg font-bold text-foreground">Referral</h1>

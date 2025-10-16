@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { Bell, Gift, ShoppingBag, TicketPercent } from "lucide-react";
+import { Bell, Gift, ShoppingBag, TicketPercent, Users } from "lucide-react";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
 import product2 from "@/assets/product2.jpg";
@@ -11,9 +11,10 @@ import product2 from "@/assets/product2.jpg";
 type MyAccountProps = {
   onGoToOrders?: () => void;
   onGoToReviews?: () => void;
+  onGoToReferral?: () => void;
 };
 
-const MyAccount = ({ onGoToOrders, onGoToReviews }: MyAccountProps) => {
+const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral }: MyAccountProps) => {
   const locknlockBlue = "#0068b7"; // primary accent
   const memberBarcode = "9900 1234 5678";
 
@@ -45,6 +46,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews }: MyAccountProps) => {
   const reviewsRef = React.useRef<HTMLDivElement>(null);
   const wishlistRef = React.useRef<HTMLDivElement>(null);
   const viewedRef = React.useRef<HTMLDivElement>(null);
+  const quickActionsRef = React.useRef<HTMLDivElement>(null);
 
   const scrollRow = (ref: React.RefObject<HTMLDivElement>, dir: "left" | "right") => {
     const el = ref.current;
@@ -133,31 +135,88 @@ const MyAccount = ({ onGoToOrders, onGoToReviews }: MyAccountProps) => {
           </div>
         </Card>
 
-        {/* Quick actions */}
-        <div className="grid grid-cols-4 gap-4 mt-4 text-center">
-          <button onClick={onGoToOrders} className="flex flex-col items-center gap-2">
-            <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-              <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
+        {/* Quick actions - Mobile: 2 rows, Desktop: slider */}
+        <div className="mt-4">
+          {/* Mobile: Grid layout */}
+          <div className="md:hidden grid grid-cols-4 gap-4">
+            <button onClick={onGoToOrders} className="flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-xs">My Order</span>
+            </button>
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-xs">Loyalty Program</span>
             </div>
-            <span className="text-xs">My Order</span>
-          </button>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-              <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-xs">My voucher</span>
             </div>
-            <span className="text-xs">Loyalty Program</span>
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-xs">Thông báo</span>
+            </div>
+            <button onClick={onGoToReferral} className="flex flex-col items-center gap-2">
+              <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                <Users className="w-6 h-6" style={{ color: locknlockBlue }} />
+              </div>
+              <span className="text-xs">Referral</span>
+            </button>
           </div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-              <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
+
+          {/* Desktop: Slider layout */}
+          <div className="hidden md:block relative">
+            <button 
+              onClick={() => scrollRow(quickActionsRef, "left")} 
+              className="absolute -left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow"
+            >
+              ‹
+            </button>
+            <button 
+              onClick={() => scrollRow(quickActionsRef, "right")} 
+              className="absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center rounded-full border bg-white shadow"
+            >
+              ›
+            </button>
+            <div ref={quickActionsRef} className="flex gap-4 overflow-x-hidden pb-2 scroll-smooth">
+              <button onClick={onGoToOrders} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs">My Order</span>
+              </button>
+              <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs">Loyalty Program</span>
+              </div>
+              <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs">My voucher</span>
+              </div>
+              <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs">Thông báo</span>
+              </div>
+              <button onClick={onGoToReferral} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                  <Users className="w-6 h-6" style={{ color: locknlockBlue }} />
+                </div>
+                <span className="text-xs">Referral</span>
+              </button>
             </div>
-            <span className="text-xs">My voucher</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
-              <Bell className="w-6 h-6" style={{ color: locknlockBlue }} />
-            </div>
-            <span className="text-xs">Thông báo</span>
           </div>
         </div>
       </Card>
