@@ -105,12 +105,12 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
         </div>
 
         {/* Message banner */}
-        <div className="mt-3 p-3 rounded-none border bg-muted/40 text-[12px] leading-relaxed">
+        <div className="mt-8 p-3 rounded-none border bg-muted/40 text-[12px] leading-relaxed">
           Hãy cập nhật thông tin tài khoản để nhận ngay 300 điểm thưởng và được cập nhật thông tin mới nhất từ LocknLock. <button className="underline" style={{ color: locknlockBlue }}>Cập nhật ngay &gt;&gt;</button>
         </div>
 
         {/* VIP Card - Dark Design */}
-        <Card className="mb-6 p-0 overflow-hidden shadow-lg mx-auto" style={{ backgroundColor: "#1e2e3c", borderColor: "#1e2e3c", maxWidth: "500px", minHeight: "200px" }}>
+        <Card className="mt-6 mb-6 p-0 overflow-hidden shadow-lg mx-auto" style={{ backgroundColor: "#1e2e3c", borderColor: "#1e2e3c", maxWidth: "500px", minHeight: "200px" }}>
           {/* Main dark blue content */}
           <div className="p-4 text-white">
             {/* Top section with crown and VIP text */}
@@ -136,20 +136,21 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
 
             {/* Progress section */}
             <div className="mb-4">
-              <p className="text-xs text-white mb-2">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
-              <div className="h-2 bg-gray-600 rounded-full overflow-hidden">
+              <p className="text-xs text-white mb-2">5.250.000đ / 10.000.000đ</p>
+              <div className="h-2 bg-gray-600 rounded-full overflow-hidden mb-2">
                 <div className="h-full rounded-full" style={{ width: "35%", backgroundColor: "#60a5fa" }} />
               </div>
+              <p className="text-xs text-white">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
             </div>
 
             {/* Barcode section */}
-            <div className="p-3 rounded-none" style={{ backgroundColor: "#f3f4f6" }}>
+            <div className="p-2 rounded-none" style={{ backgroundColor: "#f3f4f6" }}>
               <div className="flex items-center justify-center">
                 <Dialog>
                   <DialogTrigger asChild>
                     <button className="flex items-center justify-center w-full">
                       <div className="bg-white rounded p-2 w-full">
-                        {renderBarcode(memberBarcode, 25, 1)}
+                        {renderBarcode(memberBarcode, 20, 1)}
                       </div>
                     </button>
                   </DialogTrigger>
@@ -341,7 +342,10 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
           </Card>
 
           {/* 2. Invite a Friend */}
-          <Card className="p-6 border-0 shadow-lg bg-gradient-to-r from-green-50 to-emerald-50 hover:shadow-xl transition-all duration-300">
+          <Card 
+            className="p-6 border-0 shadow-lg bg-gradient-to-r from-green-50 to-emerald-50 hover:shadow-xl transition-all duration-300 cursor-pointer"
+            onClick={onGoToReferral}
+          >
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
                 <UserPlus className="w-6 h-6 text-green-600" />
@@ -358,7 +362,10 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
           </Card>
 
           {/* 3. Review Products */}
-          <Card className="p-6 border-0 shadow-lg bg-gradient-to-r from-yellow-50 to-amber-50 hover:shadow-xl transition-all duration-300">
+          <Card 
+            className="p-6 border-0 shadow-lg bg-gradient-to-r from-yellow-50 to-amber-50 hover:shadow-xl transition-all duration-300 cursor-pointer"
+            onClick={onGoToReviews}
+          >
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
                 <Star className="w-6 h-6 text-yellow-600" />
