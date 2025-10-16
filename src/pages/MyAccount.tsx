@@ -182,7 +182,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                           {demoData.orders.inProcess}
                         </div>
                       </div>
-                      <span className="text-[10px] text-center">My Order</span>
+                      <span className="text-xs text-center">My Order</span>
                     </button>
                     <div className="flex flex-col items-center gap-2 relative">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
@@ -192,19 +192,19 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                           {demoData.vouchers.available}
                         </div>
                       </div>
-                      <span className="text-[10px] text-center">My Voucher</span>
+                      <span className="text-xs text-center">My Voucher</span>
                     </div>
                     <button onClick={onGoToPointHistory} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <Gift className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Point History</span>
+                      <span className="text-xs text-center">Point History</span>
                     </button>
                     <button onClick={onGoToRedemptionStore} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <Store className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Redemption Store</span>
+                      <span className="text-xs text-center">Redemption Store</span>
                     </button>
                     
                     {/* Row 2 */}
@@ -212,25 +212,25 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <CreditCard className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Membership</span>
+                      <span className="text-xs text-center">Membership</span>
                     </button>
                     <button onClick={onGoToReferral} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <Users className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Referral</span>
+                      <span className="text-xs text-center">Referral</span>
                     </button>
                     <button onClick={onEditProfile} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <UserCircle className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Your Profile</span>
+                      <span className="text-xs text-center">Your Profile</span>
                     </button>
                     <button onClick={onEditAddress} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <Home className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
-                      <span className="text-[10px] text-center">Your Address</span>
+                      <span className="text-xs text-center">Your Address</span>
                     </button>
                   </div>
 
@@ -257,7 +257,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                             {demoData.orders.inProcess}
                           </div>
                         </div>
-                        <span className="text-xs text-center">My Order</span>
+                        <span className="text-sm text-center">My Order</span>
                       </button>
                       <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0 relative">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
@@ -267,19 +267,19 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                             {demoData.vouchers.available}
                           </div>
                         </div>
-                        <span className="text-xs text-center">My Voucher</span>
+                        <span className="text-sm text-center">My Voucher</span>
                       </div>
                       <button onClick={onGoToPointHistory} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Point History</span>
+                        <span className="text-sm text-center">Point History</span>
                       </button>
                       <button onClick={onGoToRedemptionStore} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <Store className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
-                        <span className="text-xs text-center">Redemption Store</span>
+                        <span className="text-sm text-center">Redemption Store</span>
                       </button>
                       <button onClick={onGoToCustomerService} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
