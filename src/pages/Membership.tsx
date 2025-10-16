@@ -138,6 +138,9 @@ const Membership = () => {
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-6 pb-24">
+        {/* Your Current Tier Heading */}
+        <h2 className="text-lg font-semibold mb-4">Your Current Tier</h2>
+        
         {/* VIP / Points card - blue top band & white bottom like sample */}
         <Card className="mb-6 p-0 overflow-hidden" style={{ borderColor: locknlockBlue }}>
           {/* Top blue band */}

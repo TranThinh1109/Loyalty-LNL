@@ -172,7 +172,7 @@ const OrderCard = ({ order }: { order: Order }) => {
           <div key={item.id} className={`flex gap-3 ${idx > 0 ? 'pt-4 border-t border-border' : ''}`}>
             <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded-lg" />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium leading-tight line-clamp-2">{item.name}</p>
+              <p className="text-sm font-medium leading-tight line-clamp-3 md:line-clamp-2">{item.name}</p>
               <p className="text-[11px] text-muted-foreground mt-1">{item.variant}</p>
               <p className="text-sm mt-2">{formatCurrency(item.price)} <span className="text-muted-foreground">/ {item.qty}ea</span></p>
               {order.returnType === "partial_online" && item.returnedQty ? (
