@@ -1,4 +1,4 @@
-import { ArrowLeft, Menu, Coins, HelpCircle, Filter, Package, Gift, Clock, Calendar, X } from "lucide-react";
+import { ArrowLeft, Menu, Coins, Filter, Calendar, X } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,6 @@ const PointHistory = () => {
       id: 1,
       type: "Earned Points - Purchase Order",
       actionType: "purchase-order",
-      icon: <Package className="w-5 h-5 text-blue-600" />,
       details: {
         order: "#1234567",
         store: "Cresent Mall - Quận 7, TP.HCM",
@@ -52,7 +51,6 @@ const PointHistory = () => {
       id: 2,
       type: "Redeemed Points - Purchase Order",
       actionType: "redeem-point",
-      icon: <Package className="w-5 h-5 text-blue-600" />,
       details: {
         order: "#1234567",
         store: "Cresent Mall - Quận 7, TP.HCM",
@@ -68,7 +66,6 @@ const PointHistory = () => {
       id: 3,
       type: "Redeemed Points - Discount",
       actionType: "redeem-point",
-      icon: <Gift className="w-5 h-5 text-blue-600" />,
       details: {
         voucher: "#1234567",
         store: "Cresent Mall - Quận 7, TP.HCM",
@@ -84,7 +81,6 @@ const PointHistory = () => {
       id: 4,
       type: "Expired Point",
       actionType: "expire-point",
-      icon: <Clock className="w-5 h-5 text-blue-600" />,
       details: {
         date: "17:10, 23/09/2025",
         dateValue: "2025-09-23",
@@ -123,7 +119,7 @@ const PointHistory = () => {
   }, [startDate, endDate, selectedActionTypes, selectedStatuses]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="flex h-[100dvh] flex-col bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-card border-b border-border px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between max-w-2xl mx-auto">
@@ -140,7 +136,7 @@ const PointHistory = () => {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 pb-24">
+      <main className="max-w-2xl mx-auto px-4 py-6 pb-40 flex-1 overflow-y-auto overscroll-y-contain">
         {/* Point Summary Banner */}
         <div className="relative mb-6">
           <Card className="p-6 bg-gradient-to-r from-purple-100 to-pink-100 border-purple-200">
@@ -180,19 +176,18 @@ const PointHistory = () => {
 
         {/* Transaction History */}
         <Card className="overflow-hidden">
-          <div className="flex items-center justify-between p-4 border-b border-border">
-            <h2 className="text-lg font-semibold">Transaction History</h2>
+          <div className="flex items-center justify-start gap-2 p-4 border-b border-border">
             <Dialog open={isFilterOpen} onOpenChange={setIsFilterOpen}>
               <DialogTrigger asChild>
                 <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
                   <Filter className="w-5 h-5 text-foreground" />
                 </button>
               </DialogTrigger>
-              <DialogContent className="max-w-md">
-                <DialogHeader>
+              <DialogContent className="max-w-md w-[92vw] sm:w-full max-h-[85dvh] p-0 flex flex-col">
+                <DialogHeader className="px-6 pt-6">
                   <DialogTitle>Filter</DialogTitle>
                 </DialogHeader>
-                <div className="space-y-4">
+                <div className="flex-1 overflow-y-auto px-6 pb-4 space-y-4 [@supports(height:100svh)]:max-h-[65svh] overscroll-y-contain touch-pan-y">
                   {/* Date Range */}
                   <div>
                     <p className="text-sm font-medium mb-2">Date Range</p>
@@ -298,32 +293,31 @@ const PointHistory = () => {
                       ))}
                     </div>
                   </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center justify-end gap-2 pt-2">
-                    <Button 
-                      variant="outline" 
-                      onClick={() => {
-                        setStartDate(defaultStartDate);
-                        setEndDate(defaultEndDate);
-                        setSelectedActionTypes([]);
-                        setSelectedStatuses([]);
-                      }} 
-                      className="rounded-lg h-11 px-6"
-                    >
-                      Reset
-                    </Button>
-                    <Button 
-                      onClick={() => setIsFilterOpen(false)} 
-                      disabled={!isEndDateValid || !isStartDateValid}
-                      className="rounded-lg h-11 px-6"
-                    >
-                      Apply
-                    </Button>
-                  </div>
+                </div>
+                <div className="flex items-center justify-end gap-2 p-4 border-t border-border">
+                  <Button 
+                    variant="outline" 
+                    onClick={() => {
+                      setStartDate(defaultStartDate);
+                      setEndDate(defaultEndDate);
+                      setSelectedActionTypes([]);
+                      setSelectedStatuses([]);
+                    }} 
+                    className="rounded-lg h-11 px-6"
+                  >
+                    Reset
+                  </Button>
+                  <Button 
+                    onClick={() => setIsFilterOpen(false)} 
+                    disabled={!isEndDateValid || !isStartDateValid}
+                    className="rounded-lg h-11 px-6"
+                  >
+                    Apply
+                  </Button>
                 </div>
               </DialogContent>
             </Dialog>
+            <h2 className="text-lg font-semibold">Transaction History</h2>
           </div>
 
           {/* Active Filter Tags */}
@@ -391,10 +385,7 @@ const PointHistory = () => {
           <div className="divide-y divide-border">
             {filteredTransactions.length > 0 ? (
               filteredTransactions.map((transaction) => (
-                <div key={transaction.id} className="flex items-start gap-4 p-4">
-                  <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                    {transaction.icon}
-                  </div>
+                <div key={transaction.id} className="flex items-start gap-3 p-4">
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm">{transaction.type}</p>
                     {transaction.details.order && (
