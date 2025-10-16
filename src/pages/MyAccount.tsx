@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Bell, Gift, ShoppingBag, TicketPercent, Users, CreditCard, User, MapPin, Store, Headphones, MessageCircle, UserCheck, AlertCircle, UserCircle, Home } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
 import product2 from "@/assets/product2.jpg";
@@ -20,6 +21,7 @@ type MyAccountProps = {
 };
 
 const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomerService, onEditProfile, onEditAddress, onGoToPointHistory, onGoToRedemptionStore }: MyAccountProps) => {
+  const navigate = useNavigate();
   const locknlockBlue = "#0068b7"; // primary accent
   const memberBarcode = "9900 1234 5678";
   const [activeTab, setActiveTab] = useState<'consultation' | 'inspection'>('consultation');
@@ -74,12 +76,15 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                     <p className="text-base font-bold">LE BAO TRUNG</p>
                     <button className="text-[11px] underline" style={{ color: locknlockBlue }}>Edit profile</button>
                   </div>
-                  <div className="relative">
+                  <button 
+                    onClick={() => navigate('/notification')}
+                    className="relative"
+                  >
                     <Bell className="w-6 h-6" />
                     <div className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
                       <span className="text-[10px] text-white font-bold">3</span>
                     </div>
-                  </div>
+                  </button>
         </div>
 
         {/* Message banner */}

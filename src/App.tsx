@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import OrderHistory from "./pages/OrderHistory";
 import PointHistory from "./pages/PointHistory";
 import Membership from "./pages/Membership";
+import Notification from "./pages/Notification";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
           <Route path="/orders" element={<OrderHistory />} />
           <Route path="/point-history" element={<PointHistory />} />
           <Route path="/membership" element={<Membership />} />
+          <Route path="/notification" element={<Notification />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
