@@ -389,7 +389,7 @@ const PointHistory = () => {
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm">{transaction.type}</p>
                     {transaction.details.order && (
-                      <p className="text-xs text-muted-foreground">Order {transaction.details.order}</p>
+                      <p className="text-xs text-[#0071E3]">Order {transaction.details.order}</p>
                     )}
                     {transaction.details.voucher && (
                       <p className="text-xs text-muted-foreground">Voucher {transaction.details.voucher}</p>
