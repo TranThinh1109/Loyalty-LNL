@@ -11,6 +11,8 @@ import PointHistory from "./pages/PointHistory";
 import Membership from "./pages/Membership";
 import Notification from "./pages/Notification";
 import NotFound from "./pages/NotFound";
+import Vouchers from "./pages/Vouchers";
+import RedemptionStore from "./pages/RedemptionStore";
 
 const queryClient = new QueryClient();
 
@@ -18,7 +20,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
-      <Sonner />
+      <Sonner position="top-center" />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<TabsLayout />} />
@@ -27,6 +29,8 @@ const App = () => (
           <Route path="/orders" element={<OrderHistory />} />
           <Route path="/point-history" element={<PointHistory />} />
           <Route path="/membership" element={<Membership />} />
+          <Route path="/vouchers" element={<Vouchers />} />
+          <Route path="/redemption-store" element={<RedemptionStore />} />
           <Route path="/notification" element={<Notification />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

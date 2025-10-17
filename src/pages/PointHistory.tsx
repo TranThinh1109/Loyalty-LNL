@@ -168,7 +168,7 @@ const PointHistory = () => {
                 </div>
               </div>
             </div>
-            <button className="mt-4 text-blue-600 font-semibold text-sm flex items-center gap-1">
+            <button onClick={() => navigate('/redemption-store')} className="mt-4 text-blue-600 font-semibold text-sm flex items-center gap-1">
               Redeem Point <ArrowLeft className="w-3 h-3 rotate-180" />
             </button>
           </Card>
@@ -385,11 +385,11 @@ const PointHistory = () => {
           <div className="divide-y divide-border">
             {filteredTransactions.length > 0 ? (
               filteredTransactions.map((transaction) => (
-                <div key={transaction.id} className="flex items-start gap-3 p-4">
+                <div key={transaction.id} className="flex items-stretch gap-3 p-4">
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm">{transaction.type}</p>
                     {transaction.details.order && (
-                      <p className="text-xs text-muted-foreground">Order {transaction.details.order}</p>
+                      <p className="text-xs text-[#0071E3]">Order {transaction.details.order}</p>
                     )}
                     {transaction.details.voucher && (
                       <p className="text-xs text-muted-foreground">Voucher {transaction.details.voucher}</p>
@@ -399,9 +399,9 @@ const PointHistory = () => {
                     )}
                     <p className="text-xs text-muted-foreground">{transaction.details.date}</p>
                   </div>
-                  <div className="text-right flex-shrink-0">
+                  <div className="text-right flex-shrink-0 flex flex-col justify-between items-end">
+                    <p className="text-xs text-gray-500">{transaction.status}</p>
                     <p className={`font-semibold text-sm ${transaction.pointColor}`}>{transaction.points}</p>
-                    <p className={`text-xs ${transaction.statusColor}`}>{transaction.status}</p>
                   </div>
                 </div>
               ))
