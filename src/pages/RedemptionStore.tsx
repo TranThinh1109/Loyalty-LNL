@@ -14,7 +14,7 @@ const RedemptionStore = () => {
   const [pendingVoucher, setPendingVoucher] = useState<Voucher | null>(null);
 
   const orderedVouchers = useMemo(() => {
-    const top = new Set(["r6", "r7"]);
+    const top = new Set(["r8", "r6", "r7"]);
     return [...redemptionVouchers].sort((a, b) => {
       const aTop = top.has(a.id);
       const bTop = top.has(b.id);
@@ -23,12 +23,21 @@ const RedemptionStore = () => {
     });
   }, []);
 
-  const onRedeem = (pointsCost: number | undefined) => {
-    const cost = pointsCost ?? 0;
+  const onRedeem = (voucher: Voucher | null) => {
+    if (!voucher) return;
+    
+    const cost = voucher.pointsCost ?? 0;
+    
+    // Check if this is the server error voucher
+    if (voucher.id === "r8") {
+      toast.error("There has been an error. Please try again.");
+      return;
+    }
+    
     if (points >= cost) {
       const remaining = points - cost;
       setPoints(remaining);
-      toast.success(`✅ Voucher added to your wallet. You have ${remaining.toLocaleString()} points remaining.`);
+      toast.success(`Voucher added to your wallet. You have ${remaining.toLocaleString()} points remaining.`);
     } else {
       const needMore = cost - points;
       toast.error(`Not enough points. You need ${needMore.toLocaleString()} more points to redeem this voucher.`);
@@ -39,7 +48,7 @@ const RedemptionStore = () => {
     <div className="flex h-[100dvh] flex-col bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-card border-b border-border px-4 py-3 shadow-sm">
-        <div className="flex items-center justify-between max-w-2xl mx-auto">
+        <div className="flex items-center justify-between max-w-3xl mx-auto">
           <button onClick={() => navigate(-1)} className="p-2 hover:bg-secondary rounded-lg transition-colors">
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
@@ -50,7 +59,7 @@ const RedemptionStore = () => {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 pb-40 flex-1 overflow-y-auto overscroll-y-contain pt-3 space-y-4">
+      <main className="max-w-3xl mx-auto px-4 pb-40 flex-1 overflow-y-auto overscroll-y-contain pt-3 space-y-4">
         <Card className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
           <p className="text-sm font-semibold mb-2">Your Points Wallet</p>
           <div className="flex items-center gap-3">
@@ -62,33 +71,32 @@ const RedemptionStore = () => {
           </div>
         </Card>
         {orderedVouchers.map((v) => (
-          <Card key={v.id} className="p-0 overflow-hidden">
-            <div className="p-4 flex items-start justify-between">
-              <div className="space-y-1">
+          <Card key={v.id} className="p-0 overflow-hidden border-2 border-blue-500 rounded-lg">
+            <div className="p-6 md:p-6 p-8 flex items-start justify-between">
+              <div className="space-y-2 md:space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-semibold px-2 py-1 rounded-full bg-blue-100 text-blue-700">EVENT</span>
+                  <span className="text-[10px] font-semibold px-2 py-1 rounded-full bg-blue-500 text-white">EVENT</span>
                   {v.extra && !/vip/i.test(v.extra) && v.extra.toLowerCase() !== 'event' && (
                     <span className="text-[10px] text-blue-600 font-medium">{v.extra}</span>
                   )}
                 </div>
-                <div className="text-2xl font-bold text-blue-600">{v.title.startsWith("5%") || v.title.startsWith("7%") ? v.title.split(" ")[0] : ""}</div>
-                <div className="text-sm font-semibold">{v.name ?? "Voucher"}</div>
-                <p className="text-[11px] text-muted-foreground">{v.description}</p>
+                <div className="text-2xl md:text-2xl text-3xl font-bold text-blue-600">{v.title.startsWith("5%") || v.title.startsWith("7%") ? v.title.split(" ")[0] : ""}</div>
+                <div className="text-sm md:text-sm text-base font-semibold text-black">{v.name ?? "Voucher"}</div>
+                <p className="text-[11px] md:text-[11px] text-xs text-gray-500">{v.description}</p>
               </div>
               <div className="text-right">
-                <p className="text-[11px] text-muted-foreground">Expiration date: {v.expiration}</p>
-                <div className="mt-2 inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-[10px] font-semibold">99x</div>
+                <p className="text-[11px] md:text-[11px] text-xs text-gray-500">Expiration date: {v.expiration}</p>
+                <div className="mt-2 md:mt-2 mt-3 inline-flex items-center px-3 py-1 rounded-full bg-blue-500 text-white text-[10px] md:text-[10px] text-xs font-semibold">99x</div>
               </div>
             </div>
-            <div className="border-t border-dashed border-border" />
-            <div className="p-3">
+            <div className="border-t-2 border-dashed border-blue-500"></div>
+            <div className="p-1 md:p-1 p-2 text-center bg-blue-50">
               <button
                 onClick={() => {
                   setPendingVoucher(v);
                   setIsConfirmOpen(true);
                 }}
-                className="w-full py-3 text-sm font-semibold rounded-full"
-                style={{ backgroundColor: "#EDF6FF", color: "#0071E3" }}
+                className="w-full py-1 md:py-1 py-2 text-sm md:text-sm text-base font-semibold text-blue-600 bg-transparent border-none"
               >
                 REDEEM – {v.pointsCost ?? 0}P
               </button>
@@ -123,7 +131,7 @@ const RedemptionStore = () => {
           <DialogFooter className="flex-row justify-center gap-3">
             <Button
               onClick={() => {
-                if (pendingVoucher) onRedeem(pendingVoucher.pointsCost);
+                onRedeem(pendingVoucher);
                 setIsConfirmOpen(false);
               }}
               className="flex-1 max-w-[170px]"
@@ -139,5 +147,6 @@ const RedemptionStore = () => {
 };
 
 export default RedemptionStore;
+
 
 

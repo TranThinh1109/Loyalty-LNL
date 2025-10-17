@@ -183,6 +183,18 @@ export const redemptionVouchers: Voucher[] = [
     barcode: "2025123100001",
     pointsCost: 1,
   },
+  {
+    id: "r8",
+    type: "ORDER",
+    title: "Server Error Test",
+    name: "Server Error",
+    description: "Test server error notification",
+    extra: "EVENT",
+    expiration: "~31/12/25",
+    usage: "",
+    barcode: "2025123100002",
+    pointsCost: 100,
+  },
 ];
 
 export const totalVoucherCount = ownedVouchers.length + redemptionVouchers.length;

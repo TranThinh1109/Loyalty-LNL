@@ -32,6 +32,12 @@ type Order = {
   pointsDeducted?: number; // for full offline return
   refundAmount?: number; // for partial online return
   pointsUsedAtPayment?: number; // points user used when paying
+  // Store order details
+  subtotal?: number; // subtotal of all products
+  discountCode?: string; // discount code applied
+  discountAmount?: number; // discount amount
+  pointsApplied?: number; // points applied at payment
+  finalTotal?: number; // final amount user paid
 };
 
 const formatCurrency = (amount: number) =>
@@ -55,9 +61,37 @@ const computeRefundTotal = (order: Order) => {
   }
   if (order.returnType === "full_offline" || order.returnType === "cancelled_online") {
     if (typeof order.refundAmount === "number") return order.refundAmount;
+    // For full returns at POS, return the actual amount customer paid (finalTotal)
+    if (order.returnType === "full_offline" && order.finalTotal) {
+      return order.finalTotal;
+    }
     return order.items.reduce((sum, it) => sum + (it.price * (it.qty || 0)), 0);
   }
   return 0;
+};
+
+// Calculate proportional discount for each item
+const calculateProportionalDiscount = (item: OrderItem, order: Order) => {
+  if (!order.discountAmount || !order.subtotal) return 0;
+  const itemSubtotal = item.price * item.qty;
+  const proportion = itemSubtotal / order.subtotal;
+  return Math.round(order.discountAmount * proportion);
+};
+
+// Calculate proportional points for each item
+const calculateProportionalPoints = (item: OrderItem, order: Order) => {
+  if (!order.pointsApplied || !order.subtotal) return 0;
+  const itemSubtotal = item.price * item.qty;
+  const proportion = itemSubtotal / order.subtotal;
+  return Math.round(order.pointsApplied * proportion);
+};
+
+// Calculate final return amount for each item (with proportional discounts)
+const calculateItemReturnAmount = (item: OrderItem, order: Order) => {
+  const itemSubtotal = item.price * item.qty;
+  const proportionalDiscount = calculateProportionalDiscount(item, order);
+  const proportionalPoints = calculateProportionalPoints(item, order);
+  return itemSubtotal - proportionalDiscount - (proportionalPoints * 1000);
 };
 
 const mockOrders: Order[] = [
@@ -104,7 +138,13 @@ const mockOrders: Order[] = [
     total: 399000 * 1 + 139000 * 2,
     returnType: "full_offline",
     pointsDeducted: Math.floor((399000 * 1 + 139000 * 2) * 0.01),
-    pointsUsedAtPayment: 0
+    pointsUsedAtPayment: 0,
+    // Store order details
+    subtotal: 399000 * 1 + 139000 * 2,
+    discountCode: "SUMMER2023",
+    discountAmount: 50000,
+    pointsApplied: 20,
+    finalTotal: 399000 * 1 + 139000 * 2 - 50000 - 20000
   },
   // Online order fully cancelled: deduct loyalty points
   {
@@ -136,6 +176,25 @@ const mockOrders: Order[] = [
     returnType: "partial_online",
     refundAmount: 59_000 * 2,
     pointsUsedAtPayment: 2000
+  },
+  // Store order (completed) - shows detailed payment breakdown
+  {
+    id: "150000123",
+    date: "2023-06-28",
+    store: "Vincom Center - Quận 1, TPHCM",
+    status: "Completed",
+    points: 0,
+    items: [
+      { id: "d1", name: "Hộp Đựng Thực Phẩm Interlock, 1300ml, 107x185mm - LocknLock - INL402W", variant: "White", price: 129000, qty: 3, image: productImage },
+      { id: "d2", name: "Bình nước 2.1L LocknLock, 2 Màu (Xanh Dương, Xanh Lá) - P-00052", variant: "2.1L", price: 399000, qty: 1, image: productImage }
+    ],
+    total: 129000 * 3 + 399000,
+    // Store order details
+    subtotal: 129000 * 3 + 399000,
+    discountCode: "WELCOME10",
+    discountAmount: 78600,
+    pointsApplied: 50,
+    finalTotal: 129000 * 3 + 399000 - 78600 - 50000
   }
 ];
 
@@ -204,10 +263,46 @@ const OrderCard = ({ order }: { order: Order }) => {
         ))}
       </div>
 
-      <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
-        <span className="text-sm">Total Amount</span>
-        <span className="text-sm font-semibold text-destructive">{formatCurrency(order.total)}</span>
-      </div>
+      {/* Store order payment details */}
+      {isOffline && order.subtotal && (
+        <Card className="p-3 mt-4 bg-muted/40 border">
+          <div className="space-y-2">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Subtotal</span>
+              <span className="font-medium">{formatCurrency(order.subtotal)}</span>
+            </div>
+            {order.discountCode && order.discountAmount && (
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Discount Code ({order.discountCode})</span>
+                <span className="font-medium text-green-600">-{formatCurrency(order.discountAmount)}</span>
+              </div>
+            )}
+            {order.pointsApplied && (
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Points Applied</span>
+                <div className="flex items-center gap-1">
+                  <img src="/Point.png" alt="Points" className="w-4 h-4" />
+                  <span className="font-medium text-blue-600">-{order.pointsApplied}P</span>
+                </div>
+              </div>
+            )}
+            <div className="border-t border-border pt-2 mt-2">
+              <div className="flex items-center justify-between text-sm font-semibold">
+                <span>Total</span>
+                <span className="text-destructive">{formatCurrency(order.finalTotal || order.total)}</span>
+              </div>
+            </div>
+          </div>
+        </Card>
+      )}
+
+      {/* Show total amount for online orders */}
+      {!isOffline && (
+        <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
+          <span className="text-sm">Total Amount</span>
+          <span className="text-sm font-semibold text-destructive">{formatCurrency(order.total)}</span>
+        </div>
+      )}
 
       {(order.returnType === "partial_online" || order.returnType === "full_offline" || order.returnType === "cancelled_online") && (
         <Card className="p-3 mt-3 bg-muted/40 border">
@@ -226,15 +321,33 @@ const OrderCard = ({ order }: { order: Order }) => {
                     </div>
                   </div>
                 ))
-              : order.items.map((it) => (
-                  <div key={it.id} className="flex items-center justify-between text-sm">
-                    <span className="line-clamp-1 pr-2">{it.name}</span>
-                    <div className="flex items-center gap-6 whitespace-nowrap min-w-[220px] justify-end">
-                      <span className="text-[11px] text-muted-foreground">{it.qty} × {formatCurrency(it.price)}</span>
-                      <span className="font-medium text-right">{formatCurrency((it.qty || 0) * it.price)}</span>
+              : order.items.map((it) => {
+                  // For full offline returns, show final return amount with discounts already applied
+                  if (order.returnType === "full_offline" && order.discountAmount && order.pointsApplied) {
+                    const finalAmount = calculateItemReturnAmount(it, order);
+                    
+                    return (
+                      <div key={it.id} className="flex items-center justify-between text-sm">
+                        <span className="line-clamp-1 pr-2">{it.name}</span>
+                        <div className="flex items-center gap-6 whitespace-nowrap min-w-[220px] justify-end">
+                          <span className="text-[11px] text-muted-foreground">{it.qty} × {formatCurrency(it.price)}</span>
+                          <span className="font-medium text-right">{formatCurrency(finalAmount)}</span>
+                        </div>
+                      </div>
+                    );
+                  }
+                  
+                  // Default display for other cases
+                  return (
+                    <div key={it.id} className="flex items-center justify-between text-sm">
+                      <span className="line-clamp-1 pr-2">{it.name}</span>
+                      <div className="flex items-center gap-6 whitespace-nowrap min-w-[220px] justify-end">
+                        <span className="text-[11px] text-muted-foreground">{it.qty} × {formatCurrency(it.price)}</span>
+                        <span className="font-medium text-right">{formatCurrency((it.qty || 0) * it.price)}</span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
           </div>
           <div className="flex items-center justify-between text-sm mt-3 pt-2 border-t border-border">
             <span className="text-sm">Total Refund</span>
@@ -243,7 +356,19 @@ const OrderCard = ({ order }: { order: Order }) => {
           {order.pointsUsedAtPayment ? (
             <div className="flex items-center justify-between text-sm mt-1">
               <span className="text-sm">Total Point Refund</span>
-              <span className="font-medium">{order.pointsUsedAtPayment}P</span>
+              <div className="flex items-center gap-1">
+                <img src="/Point.png" alt="Points" className="w-4 h-4" />
+                <span className="font-medium">{order.pointsUsedAtPayment}P</span>
+              </div>
+            </div>
+          ) : null}
+          {order.returnType === "full_offline" && order.pointsApplied ? (
+            <div className="flex items-center justify-between text-sm mt-1">
+              <span className="text-sm">Total Point Refund</span>
+              <div className="flex items-center gap-1">
+                <img src="/Point.png" alt="Points" className="w-4 h-4" />
+                <span className="font-medium">{order.pointsApplied}P</span>
+              </div>
             </div>
           ) : null}
         </Card>
