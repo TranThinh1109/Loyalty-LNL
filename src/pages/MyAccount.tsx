@@ -8,7 +8,6 @@ import { useNavigate } from "react-router-dom";
 import productImage from "@/assets/product-bottles.jpg";
 import product1 from "@/assets/product1.jpg";
 import product2 from "@/assets/product2.jpg";
-import { ownedVouchers as demoOwned, redemptionVouchers as demoRedemption } from "./vouchersData";
 
 type MyAccountProps = {
   onGoToOrders?: () => void;
@@ -37,7 +36,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
       inProcess: 3
     },
     vouchers: {
-      available: demoOwned.length + demoRedemption.length
+      available: 7
     }
   }; // primary accent
   const memberBarcode = "9900 1234 5678";
@@ -185,7 +184,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                       </div>
                       <span className="text-xs text-center">My Order</span>
                     </button>
-                    <button onClick={() => navigate('/vouchers')} className="flex flex-col items-center gap-2 relative">
+                    <div className="flex flex-col items-center gap-2 relative">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <TicketPercent className="w-5 h-5" style={{ color: locknlockBlue }} />
                         {/* Badge for available vouchers */}
@@ -194,14 +193,14 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                         </div>
                       </div>
                       <span className="text-xs text-center">My Voucher</span>
-                    </button>
+                    </div>
                     <button onClick={onGoToPointHistory} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <Gift className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
                       <span className="text-xs text-center">Point History</span>
                     </button>
-                    <button onClick={() => navigate('/redemption-store')} className="flex flex-col items-center gap-2">
+                    <button onClick={onGoToRedemptionStore} className="flex flex-col items-center gap-2">
                       <div className="w-12 h-12 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                         <Store className="w-5 h-5" style={{ color: locknlockBlue }} />
                       </div>
@@ -260,7 +259,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                         </div>
                         <span className="text-sm text-center">My Order</span>
                       </button>
-                      <button onClick={() => navigate('/vouchers')} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0 relative">
+                      <div className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0 relative">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
                           {/* Badge for available vouchers */}
@@ -269,14 +268,14 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                           </div>
                         </div>
                         <span className="text-sm text-center">My Voucher</span>
-                      </button>
+                      </div>
                       <button onClick={onGoToPointHistory} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <Gift className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
                         <span className="text-sm text-center">Point History</span>
                       </button>
-                      <button onClick={() => navigate('/redemption-store')} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
+                      <button onClick={onGoToRedemptionStore} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0">
                         <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
                           <Store className="w-6 h-6" style={{ color: locknlockBlue }} />
                         </div>
