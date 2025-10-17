@@ -133,7 +133,7 @@ const Membership = () => {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-card border-b border-border px-4 py-3 shadow-sm">
-        <div className="flex items-center justify-between max-w-2xl mx-auto">
+        <div className="flex items-center justify-between max-w-2xl md:max-w-6xl mx-auto">
           <button
             onClick={() => navigate(-1)}
             className="p-2 hover:bg-secondary rounded-lg transition-colors"
@@ -147,12 +147,12 @@ const Membership = () => {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 pb-24">
+      <main className="max-w-2xl md:max-w-6xl mx-auto px-4 py-6 pb-24">
         {/* Your Current Tier Heading */}
         <h2 className="text-lg font-semibold mb-4">Your Current Tier</h2>
         
         {/* VIP Card - Dark blue design with golden crown */}
-        <Card className="mb-6 p-0 overflow-hidden shadow-lg mx-auto" style={{ backgroundColor: "#1e2e3c", borderColor: "#1e2e3c", maxWidth: "500px", minHeight: "200px" }}>
+        <Card className="mb-6 p-0 overflow-hidden shadow-lg mx-auto" style={{ backgroundColor: "#1e2e3c", borderColor: "#1e2e3c", maxWidth: "100%", minHeight: "200px" }}>
           {/* Main dark blue content */}
           <div className="p-4 text-white">
             {/* Top section with crown and VIP text */}
@@ -178,10 +178,14 @@ const Membership = () => {
 
             {/* Progress section */}
             <div className="mb-4">
-              <p className="text-xs text-white mb-2">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
-              <div className="h-2 bg-gray-600 rounded-full overflow-hidden">
-                <div className="h-full rounded-full" style={{ width: "35%", backgroundColor: "#60a5fa" }} />
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-xs text-white">Chi tiêu: 5.250.000đ / 10.000.000đ</p>
+                <p className="text-xs text-white/80">52.5%</p>
               </div>
+              <div className="h-2 bg-gray-600 rounded-full overflow-hidden mb-2">
+                <div className="h-full rounded-full" style={{ width: "52.5%", backgroundColor: "#60a5fa" }} />
+              </div>
+              <p className="text-xs text-white">Mua sắm thêm 4.750.000 VND để được nâng hạng</p>
             </div>
 
             {/* Barcode section */}
@@ -270,7 +274,10 @@ const Membership = () => {
           
           <div className="space-y-3">
             {/* Monthly Voucher Pack */}
-            <Card className="p-4 border border-gray-200">
+            <Card 
+              className="p-4 border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors"
+              onClick={() => navigate('/vouchers')}
+            >
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-400 via-purple-400 to-yellow-400 flex items-center justify-center">
                   <Ticket className="w-6 h-6 text-white" />
@@ -283,7 +290,10 @@ const Membership = () => {
             </Card>
 
             {/* Redeem Vouchers */}
-            <Card className="p-4 border border-gray-200">
+            <Card 
+              className="p-4 border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors"
+              onClick={() => navigate('/redemption-store')}
+            >
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 flex items-center justify-center">
                   <Coins className="w-6 h-6 text-white" />
@@ -296,7 +306,10 @@ const Membership = () => {
             </Card>
 
             {/* Redeem Gifts */}
-            <Card className="p-4 border border-gray-200">
+            <Card 
+              className="p-4 border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors"
+              onClick={() => navigate('/redemption-store')}
+            >
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-400 via-purple-400 to-yellow-400 flex items-center justify-center">
                   <Gift className="w-6 h-6 text-white" />
@@ -326,7 +339,7 @@ const Membership = () => {
 
       {/* Bottom Navigation */}
       <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border px-4 py-3 shadow-lg">
-        <div className="max-w-2xl mx-auto flex items-center justify-around">
+        <div className="max-w-2xl md:max-w-6xl mx-auto flex items-center justify-around">
           <div className="text-center">
             <div className="w-10 h-10 mx-auto bg-secondary rounded-lg mb-1"></div>
             <span className="text-xs text-muted-foreground">Search</span>

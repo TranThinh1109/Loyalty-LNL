@@ -82,7 +82,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
   };
 
   return (
-    <main className="max-w-2xl mx-auto px-4 py-6 pb-60">
+    <main className="max-w-2xl md:max-w-6xl mx-auto px-4 py-6 pb-60">
       {/* Header Card with Avatar and name */}
       <Card className="p-4 rounded-none">
         <div className="flex items-center gap-3">
@@ -92,7 +92,7 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
           </Avatar>
                   <div className="flex-1 min-w-0">
                     <p className="text-base font-bold">LE BAO TRUNG</p>
-                    <button className="text-[11px] underline" style={{ color: locknlockBlue }}>Edit profile</button>
+                    <p className="text-[11px] text-gray-600">Hãy <button className="underline" style={{ color: locknlockBlue }}>cập nhật thông tin</button> tài khoản để nhận ngay 300 điểm thưởng và được cập nhật thông tin mới nhất từ LocknLock.</p>
                   </div>
                   <button 
                     onClick={() => navigate('/notification')}
@@ -105,13 +105,9 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
                   </button>
         </div>
 
-        {/* Message banner */}
-        <div className="mt-8 p-3 rounded-none border bg-muted/40 text-[12px] leading-relaxed">
-          Hãy cập nhật thông tin tài khoản để nhận ngay 300 điểm thưởng và được cập nhật thông tin mới nhất từ LocknLock. <button className="underline" style={{ color: locknlockBlue }}>Cập nhật ngay &gt;&gt;</button>
-        </div>
 
         {/* VIP Card - Dark Design */}
-        <Card className="mt-6 mb-6 p-0 overflow-hidden shadow-lg mx-auto" style={{ backgroundColor: "#1e2e3c", borderColor: "#1e2e3c", maxWidth: "500px", minHeight: "200px" }}>
+        <Card className="mt-6 mb-6 p-0 overflow-hidden shadow-lg mx-auto" style={{ backgroundColor: "#1e2e3c", borderColor: "#1e2e3c", maxWidth: "100%", minHeight: "200px" }}>
           {/* Main dark blue content */}
           <div className="p-4 text-white">
             {/* Top section with crown and VIP text */}
@@ -137,11 +133,14 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
 
             {/* Progress section */}
             <div className="mb-4">
-              <p className="text-xs text-white mb-2">5.250.000đ / 10.000.000đ</p>
-              <div className="h-2 bg-gray-600 rounded-full overflow-hidden mb-2">
-                <div className="h-full rounded-full" style={{ width: "35%", backgroundColor: "#60a5fa" }} />
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-xs text-white">Chi tiêu: 5.250.000đ / 10.000.000đ</p>
+                <p className="text-xs text-white/80">52.5%</p>
               </div>
-              <p className="text-xs text-white">Mua sắm thêm 3.253.000 VND để được nâng hạng</p>
+              <div className="h-2 bg-gray-600 rounded-full overflow-hidden mb-2">
+                <div className="h-full rounded-full" style={{ width: "52.5%", backgroundColor: "#60a5fa" }} />
+              </div>
+              <p className="text-xs text-white">Mua sắm thêm 4.750.000 VND để được nâng hạng</p>
             </div>
 
             {/* Barcode section */}
@@ -170,8 +169,8 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
           </div>
         </Card>
 
-        {/* Quick actions - Mobile: 2 rows (4+4), Desktop: slider */}
-        <div className="mt-4">
+        {/* Quick actions - Mobile: 2 rows (4+4), Desktop: hidden (using sidebar) */}
+        <div className="mt-4 md:hidden">
                   {/* Mobile: Grid layout - 2 rows, 4 items each */}
                   <div className="md:hidden grid grid-cols-4 gap-3">
                     {/* Row 1 */}
@@ -251,22 +250,22 @@ const MyAccount = ({ onGoToOrders, onGoToReviews, onGoToReferral, onGoToCustomer
             </button>
                     <div ref={quickActionsRef} className="flex gap-4 overflow-x-hidden pb-2 scroll-smooth">
                       <button onClick={onGoToOrders} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0 relative">
-                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center relative" style={{ borderColor: locknlockBlue }}>
                           <ShoppingBag className="w-6 h-6" style={{ color: locknlockBlue }} />
-                          {/* Badge for orders in process */}
-                          <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold border-2 border-white">
-                            {demoData.orders.inProcess}
-                          </div>
+                        </div>
+                        {/* Badge for orders in process */}
+                        <div className="absolute top-0 right-0 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold border-2 border-white">
+                          {demoData.orders.inProcess}
                         </div>
                         <span className="text-sm text-center">My Order</span>
                       </button>
                       <button onClick={() => navigate('/vouchers')} className="flex flex-col items-center gap-2 min-w-[80px] flex-shrink-0 relative">
-                        <div className="w-14 h-14 rounded-full border flex items-center justify-center" style={{ borderColor: locknlockBlue }}>
+                        <div className="w-14 h-14 rounded-full border flex items-center justify-center relative" style={{ borderColor: locknlockBlue }}>
                           <TicketPercent className="w-6 h-6" style={{ color: locknlockBlue }} />
-                          {/* Badge for available vouchers */}
-                          <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold border-2 border-white">
-                            {demoData.vouchers.available}
-                          </div>
+                        </div>
+                        {/* Badge for available vouchers */}
+                        <div className="absolute top-0 right-0 w-6 h-6 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold border-2 border-white">
+                          {demoData.vouchers.available}
                         </div>
                         <span className="text-sm text-center">My Voucher</span>
                       </button>
